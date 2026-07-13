@@ -1,0 +1,16 @@
+import { getAllHouseholds } from "@/lib/admin-stats";
+import { toCsv, csvResponse } from "@/lib/csv";
+
+export async function GET() {
+  const households = await getAllHouseholds();
+
+  const rows = households.flatMap((h) =>
+    h.guests
+      .filter((g) => g.attending === true)
+      .map((g) => [h.label, `${g.firstName} ${g.lastName}`, g.inviteType, g.mealChoice ?? "", g.allergies ?? ""])
+  );
+
+  const csv = toCsv(["Household", "Guest", "Invite type", "Meal choice", "Allergies"], rows);
+
+  return csvResponse("catering.csv", csv);
+}

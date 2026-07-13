@@ -1,0 +1,82 @@
+import { notFound } from "next/navigation";
+import { getHouseholdByCode, isPastRsvpDeadline } from "@/lib/households";
+import { RsvpForm } from "@/components/rsvp/RsvpForm";
+import { ButtonLink } from "@/components/ui/Button";
+import { weddingConfig } from "@/lib/wedding-config";
+
+export const metadata = { title: "RSVP | Beth & Callum" };
+
+const MEAL_LABELS: Record<string, string> = {
+  MEAT: "Meat",
+  VEGETARIAN: "Vegetarian",
+  VEGAN: "Vegan",
+  CHILD: "Child's meal",
+};
+
+export default async function HouseholdRsvpPage({
+  params,
+}: {
+  params: Promise<{ code: string }>;
+}) {
+  const { code } = await params;
+  const household = await getHouseholdByCode(code);
+
+  if (!household) {
+    notFound();
+  }
+
+  const deadlinePassed = isPastRsvpDeadline();
+
+  return (
+    <div className="px-6 py-12 sm:py-16">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-xs font-semibold tracking-[0.3em] text-sage-500 uppercase">RSVP</p>
+        <h1 className="mt-3 font-display text-3xl text-sage-800 sm:text-4xl">{household.label}</h1>
+        {!deadlinePassed && (
+          <p className="mt-3 text-sm text-sage-600">
+            Please reply by {weddingConfig.rsvpDeadline.display}. You can edit
+            your answers anytime before then using this same link.
+          </p>
+        )}
+      </div>
+
+      <div className="mt-10">
+        {deadlinePassed ? (
+          <div className="mx-auto max-w-2xl space-y-4">
+            <div className="rounded-2xl border border-sage-200 bg-cream-50 p-6 text-center">
+              <p className="text-sage-700">
+                The RSVP deadline has passed, so this form is now closed. If
+                you need to change anything, please get in touch with Beth
+                &amp; Callum directly.
+              </p>
+            </div>
+            <div className="space-y-3">
+              {household.guests.map((guest) => (
+                <div key={guest.id} className="rounded-xl border border-sage-200 bg-cream-50 p-4">
+                  <p className="font-medium text-sage-800">
+                    {guest.firstName} {guest.lastName}
+                  </p>
+                  <p className="text-sm text-sage-600">
+                    {guest.attending === null
+                      ? "No response recorded"
+                      : guest.attending
+                        ? `Attending${guest.mealChoice ? ` · ${MEAL_LABELS[guest.mealChoice]}` : ""}`
+                        : "Not attending"}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <RsvpForm household={household} />
+        )}
+      </div>
+
+      <div className="mt-10 text-center">
+        <ButtonLink href="/" variant="ghost">
+          Back home
+        </ButtonLink>
+      </div>
+    </div>
+  );
+}

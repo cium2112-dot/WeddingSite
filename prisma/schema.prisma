@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Postgres (Supabase). Enums are deliberately modelled as validated
+// strings (see src/lib/validation.ts) rather than native Postgres enums —
+// carried over from when this also ran on SQLite, and still simpler to
+// change values on without a migration.
+datasource db {
+  provider = "postgresql"
+}
+
+model Household {
+  id                    String    @id @default(cuid())
+  code                  String    @unique
+  label                 String
+  contactEmail          String?
+  accommodationEligible Boolean   @default(false)
+  accommodationLink     String?
+  accommodationPin      String?
+  songRequest           String?
+  messageToCouple       String?
+  respondedAt           DateTime?
+  lastEditedAt          DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  guests Guest[]
+
+  @@index([code])
+}
+
+// inviteType: "DAY" | "EVENING"
+// mealChoice: "MEAT" | "VEGETARIAN" | "VEGAN" | "CHILD" | null
+model Guest {
+  id                 String    @id @default(cuid())
+  householdId        String
+  household          Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  firstName          String
+  lastName           String
+  inviteType         String    @default("DAY")
+  isChild            Boolean   @default(false)
+  attending          Boolean?
+  mealChoice         String?
+  allergies          String?
+  accessibilityNeeds String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([householdId])
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}

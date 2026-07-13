@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  /* Cream backgrounds */
+  --color-cream-50: #fdfbf5;
+  --color-cream-100: #fbf6ea;
+  --color-cream-200: #f4ecd9;
+  --color-cream-300: #e9dec0;
+
+  /* Sage / ink greens */
+  --color-ink-900: #26301f;
+  --color-sage-800: #384529;
+  --color-sage-700: #4c5c3a;
+  --color-sage-600: #5f7148;
+  --color-sage-500: #7c8f63;
+  --color-sage-400: #9dad86;
+  --color-sage-300: #bdc9a9;
+  --color-sage-200: #d9e0c9;
+  --color-sage-100: #edf1e3;
+
+  /* Wildflower accents */
+  --color-lavender: #9d8fbd;
+  --color-lavender-soft: #e5deee;
+  --color-blush: #d99fa4;
+  --color-blush-soft: #f2dfe0;
+  --color-gold: #cf9f3f;
+  --color-gold-soft: #f0e1bb;
+  --color-terracotta: #ab5c3f;
+
+  --color-background: var(--color-cream-100);
+  --color-surface: var(--color-cream-50);
+  --color-foreground: var(--color-ink-900);
+
+  /* shadcn/ui card tokens, mapped to the site's own palette */
+  --color-card: var(--color-cream-50);
+  --color-card-foreground: var(--color-ink-900);
+  --color-muted-foreground: var(--color-sage-600);
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+}
+
+@theme inline {
+  --color-cream-50: var(--color-cream-50);
+  --color-cream-100: var(--color-cream-100);
+  --color-cream-200: var(--color-cream-200);
+  --color-cream-300: var(--color-cream-300);
+
+  --color-ink-900: var(--color-ink-900);
+  --color-sage-800: var(--color-sage-800);
+  --color-sage-700: var(--color-sage-700);
+  --color-sage-600: var(--color-sage-600);
+  --color-sage-500: var(--color-sage-500);
+  --color-sage-400: var(--color-sage-400);
+  --color-sage-300: var(--color-sage-300);
+  --color-sage-200: var(--color-sage-200);
+  --color-sage-100: var(--color-sage-100);
+
+  --color-lavender: var(--color-lavender);
+  --color-lavender-soft: var(--color-lavender-soft);
+  --color-blush: var(--color-blush);
+  --color-blush-soft: var(--color-blush-soft);
+  --color-gold: var(--color-gold);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-terracotta: var(--color-terracotta);
+
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-foreground: var(--color-foreground);
+
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-muted-foreground: var(--color-muted-foreground);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --animate-spotlight: spotlight 2s ease .75s 1 forwards;
+
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--color-sage-300);
+  color: var(--color-ink-900);
+}

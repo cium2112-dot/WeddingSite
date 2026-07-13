@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "design-spec-server",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8743", "--bind", "127.0.0.1", "--directory", "C:\\Users\\Callum\\AppData\\Local\\Temp\\claude\\C--Users-Callum-OneDrive-Desktop-Claude-Code--git\\0c537de9-af51-41ab-9773-06e277ee94a8\\scratchpad\\design_spec_view"],
+      "port": 8743
+    },
+    {
+      "name": "wedding-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    }
+  ]
+}
