@@ -21,6 +21,27 @@ const MEAL_LABELS: Record<string, string> = {
   CHILD: "Child's meal",
 };
 
+function MenuDetails({ choice }: { choice: "MEAT" | "VEGETARIAN" | "VEGAN" }) {
+  const menu = choice === "MEAT" ? weddingConfig.menu.meat : weddingConfig.menu.vegetarian;
+  return (
+    <div className="mt-3 space-y-2 rounded-xl bg-sage-100 p-4 text-sm text-sage-700">
+      <p className="font-display text-base text-sage-800">{menu.label}</p>
+      <p>
+        <span className="font-medium text-sage-800">Starter — </span>
+        {menu.starter}
+      </p>
+      <p>
+        <span className="font-medium text-sage-800">Main — </span>
+        {menu.main}
+      </p>
+      <p>
+        <span className="font-medium text-sage-800">Dessert — </span>
+        {menu.dessert}
+      </p>
+    </div>
+  );
+}
+
 export function RsvpForm({
   household,
 }: {
@@ -162,6 +183,9 @@ export function RsvpForm({
                   {!isEvening && (
                     <div>
                       <label className="block text-sm font-medium text-sage-700">Meal choice</label>
+                      {!original.isChild && (
+                        <p className="mt-1 text-xs text-sage-500">{weddingConfig.menu.note}</p>
+                      )}
                       <div className="mt-2 flex flex-wrap gap-2">
                         {mealOptions.map((option) => (
                           <button
@@ -178,6 +202,9 @@ export function RsvpForm({
                           </button>
                         ))}
                       </div>
+                      {(guest.mealChoice === "MEAT" || guest.mealChoice === "VEGETARIAN" || guest.mealChoice === "VEGAN") && (
+                        <MenuDetails choice={guest.mealChoice} />
+                      )}
                     </div>
                   )}
 

@@ -128,24 +128,20 @@ export function HouseholdEditor({
             checked={draft.accommodationEligible}
             onChange={(e) => setDraft((d) => ({ ...d, accommodationEligible: e.target.checked }))}
           />
-          Onsite accommodation eligible
+          Main house room (shown to the guest on the site)
         </label>
         {draft.accommodationEligible && (
-          <div className="grid gap-2 sm:grid-cols-2">
-            <input
-              value={draft.accommodationLink}
-              onChange={(e) => setDraft((d) => ({ ...d, accommodationLink: e.target.value }))}
-              placeholder="Room name/note, or a booking URL"
-              className="rounded border border-sage-300 bg-cream-50 px-2 py-1 text-sm"
-            />
-            <input
-              value={draft.accommodationPin}
-              onChange={(e) => setDraft((d) => ({ ...d, accommodationPin: e.target.value }))}
-              placeholder="PIN (leave blank to auto-generate)"
-              className="rounded border border-sage-300 bg-cream-50 px-2 py-1 text-sm"
-            />
-          </div>
+          <input
+            value={draft.accommodationLink}
+            onChange={(e) => setDraft((d) => ({ ...d, accommodationLink: e.target.value }))}
+            placeholder="Room name, e.g. Bran, Cedar, Ash"
+            className="w-full rounded border border-sage-300 bg-cream-50 px-2 py-1 text-sm"
+          />
         )}
+        <p className="text-xs text-sage-500">
+          The booking link and PIN are the same for every main-house room —
+          edit them in src/lib/wedding-config.ts, not per household.
+        </p>
       </div>
 
       <div className="flex gap-2">

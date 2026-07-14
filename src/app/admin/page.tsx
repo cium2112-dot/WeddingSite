@@ -73,7 +73,36 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div>
-        <h2 className="font-display text-xl text-sage-800">Non-responders</h2>
+        <h2 className="font-display text-xl text-sage-800">
+          Responded <span className="text-base font-normal text-sage-500">({stats.responded.length})</span>
+        </h2>
+        <div className="mt-3 space-y-2">
+          {stats.responded.length === 0 && (
+            <p className="text-sm text-sage-600">No responses yet.</p>
+          )}
+          {stats.responded.map((h) => (
+            <div key={h.id} className="rounded-xl border border-sage-200 bg-cream-50 p-3 text-sm">
+              <span className="font-medium text-sage-800">{h.label}</span>
+              <span className="text-sage-500"> — code {h.code}</span>
+              <ul className="mt-1 space-y-0.5">
+                {h.guests.map((g) => (
+                  <li key={g.id} className="text-sage-600">
+                    {g.firstName} {g.lastName} —{" "}
+                    <span className={g.attending ? "text-sage-700" : "text-terracotta"}>
+                      {g.attending ? "attending" : "not attending"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 className="font-display text-xl text-sage-800">
+          Non-responders <span className="text-base font-normal text-sage-500">({stats.nonResponders.length})</span>
+        </h2>
         <div className="mt-3 space-y-2">
           {stats.nonResponders.length === 0 && (
             <p className="text-sm text-sage-600">Everyone has responded!</p>
@@ -82,6 +111,9 @@ export default async function AdminDashboardPage() {
             <div key={h.id} className="rounded-xl border border-sage-200 bg-cream-50 p-3 text-sm">
               <span className="font-medium text-sage-800">{h.label}</span>
               <span className="text-sage-500"> — code {h.code}</span>
+              <p className="mt-1 text-sage-600">
+                {h.guests.map((g) => `${g.firstName} ${g.lastName}`).join(", ")}
+              </p>
             </div>
           ))}
         </div>

@@ -20,9 +20,9 @@ export default function OurStoryPage() {
             Then the pandemic happened, and like many couples, we suddenly
             found ourselves spending far more time together than expected.
             Luckily, it turns out we make a pretty good team. Between
-            lockdown walks, cosy nights in, pub quizzes, board games, an
-            ever-growing obsession with LEGO, and many, many cups of tea, our
-            relationship grew into the life we love now.
+            lockdown walks, cosy nights in, pub quizzes, board games, and an
+            ever-growing obsession with LEGO, our relationship grew into the
+            life we love now.
           </p>
           <p>
             Since then, we&apos;ve built a world full of laughter, little

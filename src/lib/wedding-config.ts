@@ -21,19 +21,24 @@ export const weddingConfig = {
     postcode: "LL20 8AR",
     fullAddress: "Tyn Dŵr Hall, Tyn Dŵr Road, Llangollen, LL20 8AR",
     what3words: "crab.lizards.shifters",
-    nearestStation: "Ruabon",
+    nearestStation: "Chirk or Ruabon",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Tyn+D%C5%B5r+Hall+Llangollen+LL20+8AR",
     phone: "01978 884 664",
     email: "weddings@tyndwrhall.co.uk",
     website: "https://www.tyndwrhall.co.uk",
   },
+  // Shared onsite accommodation booking details — same link/PIN for every
+  // main-house-eligible household (see src/lib/households.ts / the
+  // accommodation API route for who qualifies).
+  accommodation: {
+    bookingUrl: "https://mywedding.tyndwrhall.co.uk/?token=2hfAP6oW9Lyq",
+    pin: "5938",
+  },
   timeline: [
     { time: "12:00", title: "Guest Arrival", description: "Doors open, Dickens Bar opens, check-in begins." },
     { time: "13:00", title: "Ceremony", description: "Inside, with two readings." },
     { time: "13:30", title: "Drinks Reception", description: "Celebrate the newlyweds with a drink in hand." },
-    { time: "15:00", title: "Guests Seated", description: "Please make your way to your seats." },
-    { time: "15:10", title: "Bride & Groom Seated", description: "" },
-    { time: "15:15", title: "Wedding Breakfast", description: "" },
+    { time: "15:00", title: "Wedding Breakfast", description: "" },
     { time: "17:15", title: "Speeches", description: "Father of the Bride, the Groom, and the Best Man." },
     { time: "18:00", title: "Cake Cutting", description: "" },
     { time: "19:00", title: "Evening Guests Arrive", description: "" },
@@ -47,11 +52,25 @@ export const weddingConfig = {
     { value: "vegan", label: "Vegan" },
     { value: "child", label: "Child's meal" },
   ] as const,
+  menu: {
+    meat: {
+      label: "Meat menu",
+      starter: "Ham Hock Terrine — pineapple and chilli chutney, toasted beer bread.",
+      main: "Slow Braised Beef Feather Blade — rosemary roasted potatoes, charred carrot, honey roasted vegetables, smoked bacon, mushroom and red wine sauce, puff pastry croute.",
+      dessert: "Tyn Dŵr Sticky Toffee Pudding — butterscotch sauce, vanilla ice cream (v).",
+    },
+    vegetarian: {
+      label: "Vegetarian / vegan menu",
+      starter: "Whipped Brie — Welsh brie, heritage tomato salad, red pepper romesco, parmesan and pumpkin seed cracker (v).",
+      main: "Butternut, Goat's Cheese and Spinach Wellington — rosemary and garlic roasted potatoes, crushed root vegetables, glazed roasted carrot, buttered seasonal greens, red wine gravy (v) (also available as a vegan dish).",
+      dessert: "Tyn Dŵr Sticky Toffee Pudding — butterscotch sauce, vanilla ice cream (v).",
+    },
+    note: "The menu isn't final, so please just let us know meat, vegetarian or vegan overall — courses aren't mixed and matched (e.g. you can't have a veggie starter with the meat main).",
+  },
   allergyNotice:
-    "Tyn Dŵr Hall is a nut-free venue. Please still let us know about any allergies or dietary requirements below — severe allergy information may be shared with the venue and caterers for food safety.",
+    "Tyn Dŵr Hall is a nut-free venue so please do not bring any food containing nuts into the venue. Please still let us know about any allergies or dietary requirements in your RSVP — severe allergy information may be shared with the venue and caterers for food safety.",
   travel: {
-    parkingNote:
-      "See the parking information on the Tyn Dŵr Hall website for full details.",
+    parkingNote: "Tyn Dŵr Hall has plenty of onsite parking.",
     taxiNote:
       "Taxis get busy around Llangollen on wedding days, especially for the carriages home at midnight — we'd recommend pre-booking your return journey as soon as you know your plans.",
     taxiContacts: [
@@ -68,7 +87,7 @@ export const weddingConfig = {
     ],
   },
   // Nearby hotel list lives in src/lib/hotels-data.ts (feeds the
-  // interactive Where to Stay map on the Accommodation page).
+  // Where to Stay section on the Accommodation page).
   thingsToDo: [
     {
       name: "Llangollen Railway",
@@ -89,6 +108,18 @@ export const weddingConfig = {
     {
       name: "Plas Newydd",
       description: "The quirky former home of the 'Ladies of Llangollen', with gardens open to visitors.",
+    },
+    {
+      name: "Valle Crucis Abbey",
+      description: "A beautifully ruined 13th-century Cistercian abbey just outside town.",
+    },
+    {
+      name: "Horseshoe Pass & World's End",
+      description: "A dramatic mountain road and limestone gorge a short drive up the valley — glorious on a clear day.",
+    },
+    {
+      name: "Chirk Castle",
+      description: "A National Trust marcher-lord castle with formal gardens, a little further afield towards Chirk.",
     },
   ],
 } as const;

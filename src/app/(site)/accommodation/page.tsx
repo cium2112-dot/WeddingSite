@@ -23,11 +23,10 @@ export default async function AccommodationPage({
       </Container>
 
       <div className="mx-auto mt-12 max-w-4xl px-0">
-        <p className="font-display text-lg text-sage-800">Where to stay</p>
+        <p className="font-display text-lg text-sage-800">Nearby places we love</p>
         <p className="mt-1 text-sm text-sage-600">
-          If you don&apos;t have onsite access, here&apos;s how nearby places
-          compare for distance from Tyn Dŵr Hall — please confirm
-          availability and rates directly.
+          Llangollen has some really charming places to stay, all close to
+          the venue — please book and confirm rates directly with each one.
         </p>
         <div className="mt-4">
           <WhereToStay />

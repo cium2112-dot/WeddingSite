@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getHouseholdByCode } from "@/lib/households";
+import { weddingConfig } from "@/lib/wedding-config";
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
@@ -11,7 +12,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cod
 
   return NextResponse.json({
     eligible: true,
-    link: household.accommodationLink,
-    pin: household.accommodationPin,
+    room: household.accommodationLink,
+    bookingUrl: weddingConfig.accommodation.bookingUrl,
+    pin: weddingConfig.accommodation.pin,
   });
 }

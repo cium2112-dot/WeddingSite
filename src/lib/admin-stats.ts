@@ -17,6 +17,7 @@ export async function getDashboardStats() {
   const dayGuests = guests.filter((g) => g.inviteType === "DAY");
   const eveningGuests = guests.filter((g) => g.inviteType === "EVENING");
   const nonResponders = households.filter((h) => h.guests.some((g) => g.attending === null));
+  const responded = households.filter((h) => h.guests.every((g) => g.attending !== null));
 
   const mealTotals: Record<string, number> = {};
   for (const g of attending) {
@@ -48,5 +49,6 @@ export async function getDashboardStats() {
     allergyList,
     accommodationHouseholds,
     nonResponders,
+    responded,
   };
 }

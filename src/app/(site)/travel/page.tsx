@@ -48,7 +48,7 @@ export default function TravelPage() {
               Open in Google Maps →
             </a>
             <p className="mt-4 text-sm text-sage-600">
-              {venue.phone} · {venue.email}
+              {venue.phone}
               <br />
               <a href={venue.website} target="_blank" rel="noopener noreferrer" className="underline">
                 {venue.website.replace("https://", "")}
@@ -69,8 +69,8 @@ export default function TravelPage() {
           <div className="rounded-2xl border border-sage-200 bg-cream-50 p-6">
             <p className="font-display text-lg text-sage-800">By train</p>
             <p className="mt-2 text-sage-700">
-              The nearest station is <strong>{venue.nearestStation}</strong>. From
-              there it&apos;s a short taxi ride to the venue.
+              The nearest stations are <strong>{venue.nearestStation}</strong>. From
+              either, it&apos;s a short taxi ride to the venue.
             </p>
           </div>
 
@@ -88,12 +88,7 @@ export default function TravelPage() {
 
           <div className="rounded-2xl border border-sage-200 bg-cream-50 p-6">
             <p className="font-display text-lg text-sage-800">Parking</p>
-            <p className="mt-2 text-sage-700">
-              {travel.parkingNote}{" "}
-              <a href={venue.website} target="_blank" rel="noopener noreferrer" className="underline">
-                {venue.website.replace("https://", "")}
-              </a>
-            </p>
+            <p className="mt-2 text-sage-700">{travel.parkingNote}</p>
           </div>
         </div>
       </Container>

@@ -1,11 +1,14 @@
 const TABLES = [
-  { name: "Brass", icon: "gear" },
+  { name: "Brass Birmingham", icon: "gear" },
+  { name: "Wingspan", icon: "wing" },
+  { name: "Wavelength", icon: "wave" },
+  { name: "Carcassonne", icon: "castle" },
+  { name: "My Island", icon: "island" },
+  { name: "Ra", icon: "sun" },
+  { name: "Earthborne Rangers", icon: "leaf" },
   { name: "Catan", icon: "hex" },
   { name: "Azul", icon: "tiles" },
-  { name: "Scythe", icon: "wheat" },
-  { name: "Rangers", icon: "leaf" },
-  { name: "The Mind", icon: "pulse" },
-  { name: "Scout", icon: "path" },
+  { name: "Cascadia", icon: "mountain" },
 ] as const;
 
 function TableIcon({ icon }: { icon: (typeof TABLES)[number]["icon"] }) {
@@ -43,17 +46,6 @@ function TableIcon({ icon }: { icon: (typeof TABLES)[number]["icon"] }) {
           <rect x="13" y="13" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.4" />
         </svg>
       );
-    case "wheat":
-      return (
-        <svg {...common} fill="none">
-          <path d="M12 21V6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <path
-            d="M12 6c-2-1-3-3-3-3s1 3 3 4Zm0 0c2-1 3-3 3-3s-1 3-3 4Zm0 4c-2-1-3-3-3-3s1 3 3 4Zm0 0c2-1 3-3 3-3s-1 3-3 4Z"
-            stroke="currentColor"
-            strokeWidth="1.2"
-          />
-        </svg>
-      );
     case "leaf":
       return (
         <svg {...common} fill="none">
@@ -61,27 +53,83 @@ function TableIcon({ icon }: { icon: (typeof TABLES)[number]["icon"] }) {
           <path d="M6 18c3-4 7-7 12-9" stroke="currentColor" strokeWidth="1.2" />
         </svg>
       );
-    case "pulse":
+    case "wing":
       return (
         <svg {...common} fill="none">
           <path
-            d="M3 12h4l2-6 4 12 2-6h6"
+            d="M3 15c4 1 6-1 7-4 1 4 4 6 8 5-3-1-4-3-4-6 3 1 5 0 6-2-4-1-7 0-9 3-1-3-4-4-8-4 2 2 2 5 0 8Z"
             stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
+            strokeWidth="1.2"
             strokeLinejoin="round"
           />
         </svg>
       );
-    case "path":
+    case "wave":
       return (
         <svg {...common} fill="none">
           <path
-            d="M4 20c4-2 4-6 8-6s4 4 8 6M8 8l8 8"
+            d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"
             stroke="currentColor"
             strokeWidth="1.4"
             strokeLinecap="round"
           />
+          <path
+            d="M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 16c2 2 4 2 6 0s4-2 6 0 4 2 6 0"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeLinecap="round"
+            opacity="0.5"
+          />
+        </svg>
+      );
+    case "castle":
+      return (
+        <svg {...common} fill="none">
+          <path
+            d="M4 21V9h3V6h2v3h2V5h2v4h2V6h2v3h3v12H4Z"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <path d="M9 21v-5h6v5" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+      );
+    case "island":
+      return (
+        <svg {...common} fill="none">
+          <path
+            d="M2 17c2-1 4-1 6 0s4 1 6 0 4-1 8 0"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+          <path d="M12 15V5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+          <path d="M12 5c1 1 3 1.5 4 1-1 2-3 2.5-4 2" stroke="currentColor" strokeWidth="1.1" />
+          <path d="M12 8c-1 1-3 1.5-4 1 1 2 3 2.5 4 2" stroke="currentColor" strokeWidth="1.1" />
+        </svg>
+      );
+    case "sun":
+      return (
+        <svg {...common} fill="none">
+          <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.4" />
+          <path
+            d="M12 2.5v2.4M12 19.1v2.4M21.5 12h-2.4M4.9 12H2.5M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7M18.4 18.4l-1.7-1.7M7.3 7.3 5.6 5.6"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "mountain":
+      return (
+        <svg {...common} fill="none">
+          <path
+            d="M2 19 8 8l3.5 5.5L14 10l8 9Z"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <circle cx="18" cy="6" r="1.6" stroke="currentColor" strokeWidth="1.1" />
         </svg>
       );
   }
@@ -89,7 +137,7 @@ function TableIcon({ icon }: { icon: (typeof TABLES)[number]["icon"] }) {
 
 export function TableNames() {
   return (
-    <ul className="mx-auto mt-6 grid max-w-lg grid-cols-2 gap-3 sm:grid-cols-4">
+    <ul className="mx-auto mt-6 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-5">
       {TABLES.map((t) => (
         <li
           key={t.name}

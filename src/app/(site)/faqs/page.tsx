@@ -7,11 +7,7 @@ export const metadata = { title: "FAQs | Beth & Callum" };
 const FAQS: Array<{ q: string; a: string }> = [
   {
     q: "What should I wear?",
-    a: "Formal attire, please.",
-  },
-  {
-    q: "Are children invited?",
-    a: "[Add your policy here — e.g. immediate family children only, or all welcome.] If your invitation includes children, a child's meal option is available on the RSVP form.",
+    a: "Formal attire, please — think your smartest evening wear. We can't wait to see you all dressed up with us.",
   },
   {
     q: "Can I bring a plus-one?",
