@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getDashboardStats } from "@/lib/admin-stats";
+import { ResetRsvpsButton } from "@/components/admin/ResetRsvpsButton";
 
 export const dynamic = "force-dynamic";
 
@@ -25,11 +26,14 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-10">
-      <div>
-        <h1 className="font-display text-2xl text-sage-800">Dashboard</h1>
-        <p className="mt-1 text-sm text-sage-600">
-          {stats.totalHouseholds} households · {stats.totalInvited} guests invited
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl text-sage-800">Dashboard</h1>
+          <p className="mt-1 text-sm text-sage-600">
+            {stats.totalHouseholds} households · {stats.totalInvited} guests invited
+          </p>
+        </div>
+        <ResetRsvpsButton />
       </div>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">

@@ -96,14 +96,24 @@ export const weddingConfig = {
     {
       name: "Horseshoe Falls & the Llangollen Canal",
       description: "Take a horse-drawn boat trip or walk the canal towpath to the falls.",
+      video: "/videos/horseshoe-falls.mp4",
     },
     {
       name: "Pontcysyllte Aqueduct",
       description: "A UNESCO World Heritage Site — Thomas Telford's extraordinary canal aqueduct, walkable or by boat.",
+      // TODO (Beth & Callum): "Pontcysyllte Aqueduct.mp4" is 81MB — too
+      // large to ship. Compress to ~720p/10-20s/under ~10MB and drop it in
+      // public/videos/pontcysyllte-aqueduct.mp4, then add
+      // video: "/videos/pontcysyllte-aqueduct.mp4" here.
     },
     {
       name: "Castell Dinas Brân",
       description: "A ruined hilltop castle above the town with sweeping views over the valley — worth the climb.",
+      // TODO (Beth & Callum): footage of this is bundled inside the 155MB
+      // drone file, which is both too large to ship and won't push to
+      // GitHub at all (over its 100MB per-file limit). Trim just the
+      // Castell Dinas Brân section, compress it the same way as above, and
+      // add it here as public/videos/castell-dinas-bran.mp4.
     },
     {
       name: "Plas Newydd",

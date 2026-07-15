@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Countdown } from "@/components/home/Countdown";
+import { VenueGallery } from "@/components/home/VenueGallery";
 import { FoliageDivider } from "@/components/decorative/FoliageDivider";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -73,6 +74,13 @@ export default function HomePage() {
             Tyn Dŵr Hall, so once you arrive you needn&apos;t go anywhere else.
           </p>
         </Container>
+      </section>
+
+      <section className="px-6 py-16 sm:py-20">
+        <SectionHeading eyebrow="A glimpse of the day" title="Tyn Dŵr Hall" />
+        <div className="mt-10">
+          <VenueGallery />
+        </div>
       </section>
     </div>
   );

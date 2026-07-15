@@ -6,11 +6,16 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cod
   const { code } = await params;
   const household = await getHouseholdByCode(code);
 
-  if (!household || !household.accommodationEligible) {
-    return NextResponse.json({ eligible: false });
+  if (!household) {
+    return NextResponse.json({ found: false, eligible: false });
+  }
+
+  if (!household.accommodationEligible) {
+    return NextResponse.json({ found: true, eligible: false });
   }
 
   return NextResponse.json({
+    found: true,
     eligible: true,
     room: household.accommodationLink,
     bookingUrl: weddingConfig.accommodation.bookingUrl,

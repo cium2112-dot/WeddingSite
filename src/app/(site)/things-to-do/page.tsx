@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
+import { ThingsToDoCard } from "@/components/home/ThingsToDoCard";
 import { weddingConfig } from "@/lib/wedding-config";
 
 export const metadata = { title: "Things To Do | Beth & Callum" };
@@ -16,10 +17,12 @@ export default function ThingsToDoPage() {
 
         <div className="mx-auto mt-10 max-w-xl space-y-4">
           {weddingConfig.thingsToDo.map((item) => (
-            <div key={item.name} className="rounded-2xl border border-sage-200 bg-cream-50 p-5">
-              <p className="font-display text-lg text-sage-800">{item.name}</p>
-              <p className="mt-1 text-sage-600">{item.description}</p>
-            </div>
+            <ThingsToDoCard
+              key={item.name}
+              name={item.name}
+              description={item.description}
+              video={"video" in item ? item.video : undefined}
+            />
           ))}
         </div>
       </Container>

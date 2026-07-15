@@ -1,7 +1,5 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Container } from "@/components/ui/Container";
 import { AccommodationCodeCheck } from "@/components/accommodation/AccommodationCodeCheck";
-import { WhereToStay } from "@/components/accommodation/WhereToStay";
 
 export const metadata = { title: "Accommodation | Beth & Callum" };
 
@@ -14,22 +12,11 @@ export default async function AccommodationPage({
 
   return (
     <div className="px-6 py-16 sm:py-20">
-      <Container>
+      <div className="mx-auto w-full max-w-4xl">
         <SectionHeading eyebrow="Somewhere to rest your head" title="Accommodation" />
 
-        <div className="mx-auto mt-10 max-w-xl space-y-4">
+        <div className="mt-10">
           <AccommodationCodeCheck initialCode={code ?? ""} />
-        </div>
-      </Container>
-
-      <div className="mx-auto mt-12 max-w-4xl px-0">
-        <p className="font-display text-lg text-sage-800">Nearby places we love</p>
-        <p className="mt-1 text-sm text-sage-600">
-          Llangollen has some really charming places to stay, all close to
-          the venue — please book and confirm rates directly with each one.
-        </p>
-        <div className="mt-4">
-          <WhereToStay />
         </div>
       </div>
     </div>

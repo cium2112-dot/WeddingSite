@@ -46,7 +46,7 @@ export default function OurStoryPage() {
             A small confession
           </p>
           <p className="mt-3 font-display text-xl text-sage-800">
-            Your table is named after a game we love
+            Your table is named after board games we love
           </p>
           <p className="mt-2 text-sm text-sage-600">
             Don&apos;t worry — no rules knowledge required to enjoy the wedding breakfast.
