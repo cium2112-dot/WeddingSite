@@ -1,4 +1,5 @@
 import { FoliageDivider } from "@/components/decorative/FoliageDivider";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function SectionHeading({
   eyebrow,
@@ -10,18 +11,18 @@ export function SectionHeading({
   align?: "center" | "left";
 }) {
   return (
-    <div className={align === "center" ? "text-center" : "text-left"}>
+    <Reveal className={align === "center" ? "text-center" : "text-left"}>
       {eyebrow && (
-        <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-sage-500 uppercase">
+        <p className="mb-4 text-[0.7rem] font-semibold tracking-[0.32em] text-sage-500 uppercase">
           {eyebrow}
         </p>
       )}
-      <h2 className="font-display text-3xl text-sage-800 sm:text-4xl">
+      <h2 className="font-display text-[2.25rem] font-light leading-[1.05] text-sage-800 sm:text-5xl">
         {title}
       </h2>
-      <div className={align === "center" ? "mt-4 flex justify-center" : "mt-4"}>
+      <div className={align === "center" ? "mt-6 flex justify-center" : "mt-6"}>
         <FoliageDivider />
       </div>
-    </div>
+    </Reveal>
   );
 }

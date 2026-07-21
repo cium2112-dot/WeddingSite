@@ -48,19 +48,22 @@ export function Countdown() {
 
   return (
     <div
-      className="grid grid-cols-4 gap-3 sm:gap-5"
+      className="flex items-stretch justify-center"
       aria-label={`Countdown to ${weddingConfig.date.display}`}
       suppressHydrationWarning
     >
-      {units.map(([label, value]) => (
-        <div
-          key={label}
-          className="rounded-2xl border border-sage-200 bg-cream-50/80 px-2 py-4 text-center shadow-sm"
-        >
-          <p className="font-display text-2xl text-sage-800 tabular-nums sm:text-3xl" suppressHydrationWarning>
-            {isServerSnapshot ? "--" : String(value).padStart(2, "0")}
-          </p>
-          <p className="mt-1 text-[11px] tracking-[0.15em] text-sage-500 uppercase">{label}</p>
+      {units.map(([label, value], i) => (
+        <div key={label} className="flex flex-1 items-stretch">
+          {i > 0 && <div className="w-px self-stretch bg-sage-200/70" aria-hidden="true" />}
+          <div className="flex-1 px-1 py-1 text-center">
+            <p
+              className="font-display text-4xl font-light text-sage-800 tabular-nums sm:text-5xl"
+              suppressHydrationWarning
+            >
+              {isServerSnapshot ? "--" : String(value).padStart(2, "0")}
+            </p>
+            <p className="mt-2 text-[0.65rem] tracking-[0.2em] text-sage-500 uppercase">{label}</p>
+          </div>
         </div>
       ))}
     </div>

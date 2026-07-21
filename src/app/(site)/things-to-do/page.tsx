@@ -7,7 +7,7 @@ export const metadata = { title: "Things To Do | Beth & Callum" };
 
 export default function ThingsToDoPage() {
   return (
-    <div className="px-6 py-16 sm:py-20">
+    <div className="px-6 py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow="Making a weekend of it" title="Nearby &amp; Worth a Visit" />
         <p className="mx-auto mt-6 max-w-lg text-center text-sage-700">

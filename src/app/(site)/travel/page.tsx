@@ -9,7 +9,7 @@ export default function TravelPage() {
   const { venue, travel } = weddingConfig;
 
   return (
-    <div className="px-6 py-16 sm:py-20">
+    <div className="px-6 py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow="Getting there" title="Travel &amp; Directions" />
 

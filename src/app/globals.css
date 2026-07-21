@@ -23,7 +23,7 @@
   --color-lavender-soft: #e5deee;
   --color-blush: #d99fa4;
   --color-blush-soft: #f2dfe0;
-  --color-gold: #cf9f3f;
+  --color-gold: #b8891f;
   --color-gold-soft: #f0e1bb;
   --color-terracotta: #ab5c3f;
 
@@ -37,7 +37,11 @@
   --color-muted-foreground: var(--color-sage-600);
 
   --font-display: var(--font-fraunces);
-  --font-body: var(--font-inter);
+  --font-body: var(--font-karla);
+
+  /* Shared easing — a single slow ease-out gives every motion the same
+     hand-crafted rhythm rather than scattered defaults. */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -75,21 +79,8 @@
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 
-  --animate-spotlight: spotlight 2s ease .75s 1 forwards;
-
-  @keyframes spotlight {
-    0% {
-      opacity: 0;
-      transform: translate(-72%, -62%) scale(0.5);
-    }
-    100% {
-      opacity: 1;
-      transform: translate(-50%, -40%) scale(1);
-    }
-  }
-
-  --animate-hero-zoom: heroZoom 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-fade-up: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-hero-zoom: heroZoom 1.8s var(--ease-editorial) forwards;
+  --animate-fade-up: fadeUp 1s var(--ease-editorial) forwards;
 
   @keyframes heroZoom {
     0% {
@@ -118,10 +109,29 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-body);
+  font-size: 1.0625rem; /* 17px — a touch larger reads calmer, more premium */
+  line-height: 1.65;
+  letter-spacing: -0.003em;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.02em; /* display faces tighten as they scale up */
+}
+
+/* Scroll-reveal: elements enter once, slowly, from just below. Applied
+   sparingly. The .is-visible class is toggled by the Reveal component's
+   IntersectionObserver; content is fully visible if JS never runs. */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--ease-editorial), transform 0.9s var(--ease-editorial);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -130,6 +140,10 @@ h1, h2, h3, h4, .font-display {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 

@@ -11,7 +11,7 @@ export default async function AccommodationPage({
   const { code } = await searchParams;
 
   return (
-    <div className="px-6 py-16 sm:py-20">
+    <div className="px-6 py-24 sm:py-32">
       <div className="mx-auto w-full max-w-4xl">
         <SectionHeading eyebrow="Somewhere to rest your head" title="Accommodation" />
 

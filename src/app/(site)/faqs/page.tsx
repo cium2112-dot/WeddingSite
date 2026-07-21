@@ -42,7 +42,7 @@ const FAQS: Array<{ q: string; a: string }> = [
 
 export default function FaqsPage() {
   return (
-    <div className="px-6 py-16 sm:py-20">
+    <div className="px-6 py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow="Good to know" title="Frequently Asked Questions" />
 
