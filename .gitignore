@@ -48,3 +48,5 @@ next-env.d.ts
 # /public — only those should be committed)
 /*.mov
 /*.mp4
+/WhatsApp Image*
+/*.jpeg

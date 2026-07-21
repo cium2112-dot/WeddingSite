@@ -1,5 +1,7 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
+import { FaqAccordion } from "@/components/faqs/FaqAccordion";
 import { weddingConfig } from "@/lib/wedding-config";
 
 export const metadata = { title: "FAQs | Beth & Callum" };
@@ -46,14 +48,9 @@ export default function FaqsPage() {
       <Container>
         <SectionHeading eyebrow="Good to know" title="Frequently Asked Questions" />
 
-        <div className="mx-auto mt-10 max-w-xl divide-y divide-sage-200 rounded-2xl border border-sage-200 bg-cream-50">
-          {FAQS.map((item) => (
-            <div key={item.q} className="p-6">
-              <p className="font-display text-lg text-sage-800">{item.q}</p>
-              <p className="mt-2 text-sage-600">{item.a}</p>
-            </div>
-          ))}
-        </div>
+        <Reveal delay={120} className="mt-12">
+          <FaqAccordion items={FAQS} />
+        </Reveal>
       </Container>
     </div>
   );

@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { Countdown } from "@/components/home/Countdown";
+import { HeroParallax } from "@/components/home/HeroParallax";
 import { VenueGallery } from "@/components/home/VenueGallery";
 import { FoliageDivider } from "@/components/decorative/FoliageDivider";
+import { SwayingSprig } from "@/components/decorative/SwayingSprig";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,17 +13,9 @@ export default function HomePage() {
   return (
     <div>
       <section className="relative">
-        <div className="relative h-[58vh] min-h-[420px] w-full overflow-hidden sm:h-[74vh] sm:min-h-[560px]">
-          <Image
-            src="/images/hero.png"
-            alt={`Illustration of ${weddingConfig.couple.partnerOneShort} & ${weddingConfig.couple.partnerTwoShort} at ${weddingConfig.venue.name}`}
-            fill
-            priority
-            sizes="100vw"
-            className="animate-hero-zoom object-cover object-[center_38%]"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cream-100 to-transparent" />
-        </div>
+        <HeroParallax
+          alt={`Illustration of ${weddingConfig.couple.partnerOneShort} & ${weddingConfig.couple.partnerTwoShort} at ${weddingConfig.venue.name}`}
+        />
 
         <div className="relative z-10 mx-auto -mt-24 max-w-2xl px-6 sm:-mt-36">
           <div
@@ -61,7 +54,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-cream-50 px-6 py-24 sm:py-32">
+      <section className="relative overflow-hidden bg-cream-50 px-6 py-24 sm:py-32">
+        <SwayingSprig
+          className="pointer-events-none absolute -left-2 bottom-8 hidden h-40 opacity-40 md:block lg:left-6"
+          delay={0}
+        />
+        <SwayingSprig
+          className="pointer-events-none absolute -right-2 bottom-8 hidden h-40 opacity-40 md:block lg:right-6"
+          delay={1.6}
+          flip
+        />
         <Container>
           <SectionHeading eyebrow="A warm Welsh welcome" title="You're invited" />
           <Reveal delay={120} className="mx-auto mt-10 max-w-lg space-y-5 text-center text-[1.0625rem] leading-[1.75] text-sage-700">
