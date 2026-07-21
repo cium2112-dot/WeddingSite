@@ -1,7 +1,7 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { TableNames } from "@/components/home/TableNames";
-import { MemoriesRibbon } from "@/components/home/MemoriesRibbon";
+import { MemoriesGallery } from "@/components/home/MemoriesGallery";
 import { weddingConfig } from "@/lib/wedding-config";
 
 export const metadata = { title: "Our Story | Beth & Callum" };
@@ -42,16 +42,22 @@ export default function OurStoryPage() {
         </div>
       </div>
 
-      {/* Full-bleed memories band — breaks the reading column deliberately. */}
-      <section className="mt-20 sm:mt-28">
-        <div className="px-6 text-center">
-          <p className="text-[0.7rem] font-semibold tracking-[0.32em] text-sage-500 uppercase">
-            Us, so far
-          </p>
+      {/* Curated editorial gallery — a considered few, with the full set a
+          click away in the lightbox. */}
+      <section className="px-6">
+        <div className="mx-auto mt-24 max-w-5xl sm:mt-32">
+          <Reveal className="text-center">
+            <p className="text-[0.7rem] font-semibold tracking-[0.32em] text-sage-500 uppercase">
+              Us, so far
+            </p>
+            <p className="mx-auto mt-4 max-w-md text-[0.95rem] leading-relaxed text-sage-600">
+              A few of our favourite moments together. Tap any photo to look closer.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="mt-12">
+            <MemoriesGallery />
+          </Reveal>
         </div>
-        <Reveal delay={100} className="mt-8">
-          <MemoriesRibbon />
-        </Reveal>
       </section>
 
       <div className="px-6">

@@ -104,19 +104,6 @@
     }
   }
 
-  --animate-marquee-left: marqueeLeft 72s linear infinite;
-  --animate-marquee-right: marqueeRight 72s linear infinite;
-
-  @keyframes marqueeLeft {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  @keyframes marqueeRight {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0); }
-  }
-
   /* Gentle botanical sway — a slow, small oscillation used only on a few
      decorative sprigs so a couple of the flowers feel alive, never busy. */
   --animate-sway: sway 7s ease-in-out infinite;
@@ -124,24 +111,6 @@
   @keyframes sway {
     0%, 100% { transform: rotate(-2.5deg); }
     50% { transform: rotate(2.5deg); }
-  }
-}
-
-/* Pause the drifting memories ribbon when the visitor hovers it, so they
-   can dwell on a photo. */
-.marquee-track {
-  animation-play-state: running;
-}
-.marquee-row:hover .marquee-track {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none !important;
-    transform: none !important;
-  }
-  .marquee-row {
-    overflow-x: auto !important;
   }
 }
 
