@@ -43,3 +43,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw media source files in the repo root (web-ready copies live in
+# /public — only those should be committed)
+/*.mov
+/*.mp4

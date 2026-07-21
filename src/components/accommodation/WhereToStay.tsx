@@ -30,11 +30,18 @@ export function WhereToStay() {
           {hotels.map((hotel, i) => {
             const active = hotel.id === activeId;
             return (
-              <button
+              <div
                 key={hotel.id}
-                type="button"
+                role="button"
+                tabIndex={0}
                 onClick={() => setActiveId(hotel.id)}
-                className={`w-[220px] flex-none overflow-hidden rounded-2xl border text-left transition-colors md:w-auto ${
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveId(hotel.id);
+                  }
+                }}
+                className={`w-[220px] flex-none cursor-pointer overflow-hidden rounded-2xl border text-left transition-colors md:w-auto ${
                   active ? "border-sage-600 bg-sage-100" : "border-sage-200 bg-cream-50 hover:bg-sage-50"
                 }`}
               >
@@ -51,8 +58,19 @@ export function WhereToStay() {
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-sage-600">{distanceMiles(hotel.lat, hotel.lng).toFixed(1)} mi from the venue</p>
+                  {hotel.url && (
+                    <a
+                      href={hotel.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="mt-2 inline-block text-xs font-medium text-sage-700 underline hover:text-sage-800"
+                    >
+                      Visit website →
+                    </a>
+                  )}
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>

@@ -92,6 +92,7 @@ export const weddingConfig = {
     {
       name: "Llangollen Railway",
       description: "A heritage steam railway running along the Dee Valley — a lovely way to spend a morning.",
+      video: "/videos/llangollen-railway.mp4",
     },
     {
       name: "Horseshoe Falls & the Llangollen Canal",
@@ -101,31 +102,27 @@ export const weddingConfig = {
     {
       name: "Pontcysyllte Aqueduct",
       description: "A UNESCO World Heritage Site — Thomas Telford's extraordinary canal aqueduct, walkable or by boat.",
-      // TODO (Beth & Callum): "Pontcysyllte Aqueduct.mp4" is 81MB — too
-      // large to ship. Compress to ~720p/10-20s/under ~10MB and drop it in
-      // public/videos/pontcysyllte-aqueduct.mp4, then add
-      // video: "/videos/pontcysyllte-aqueduct.mp4" here.
+      video: "/videos/pontcysyllte-aqueduct.mp4",
     },
     {
       name: "Castell Dinas Brân",
       description: "A ruined hilltop castle above the town with sweeping views over the valley — worth the climb.",
-      // TODO (Beth & Callum): footage of this is bundled inside the 155MB
-      // drone file, which is both too large to ship and won't push to
-      // GitHub at all (over its 100MB per-file limit). Trim just the
-      // Castell Dinas Brân section, compress it the same way as above, and
-      // add it here as public/videos/castell-dinas-bran.mp4.
+      video: "/videos/castell-dinas-bran.mp4",
     },
     {
       name: "Plas Newydd",
       description: "The quirky former home of the 'Ladies of Llangollen', with gardens open to visitors.",
+      video: "/videos/plas-newydd.mp4",
     },
     {
       name: "Valle Crucis Abbey",
       description: "A beautifully ruined 13th-century Cistercian abbey just outside town.",
+      video: "/videos/valle-crucis-abbey.mp4",
     },
     {
       name: "Horseshoe Pass & World's End",
       description: "A dramatic mountain road and limestone gorge a short drive up the valley — glorious on a clear day.",
+      video: "/videos/horseshoe-pass.mp4",
     },
     {
       name: "Chirk Castle",
