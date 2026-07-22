@@ -88,45 +88,49 @@ export const weddingConfig = {
   },
   // Nearby hotel list lives in src/lib/hotels-data.ts (feeds the
   // Where to Stay section on the Accommodation page).
+  // media.w / media.h are the file's real pixel dimensions, used to give
+  // each card the correct aspect-ratio frame so nothing is cropped. Videos
+  // play on hover; images are still.
   thingsToDo: [
     {
       name: "Llangollen Railway",
       description: "A heritage steam railway running along the Dee Valley — a lovely way to spend a morning.",
-      video: "/videos/llangollen-railway.mp4",
+      media: { type: "video", src: "/videos/llangollen-railway.mp4", w: 1920, h: 724 },
     },
     {
       name: "Horseshoe Falls & the Llangollen Canal",
       description: "Take a horse-drawn boat trip or walk the canal towpath to the falls.",
-      video: "/videos/horseshoe-falls.mp4",
+      media: { type: "video", src: "/videos/horseshoe-falls.mp4", w: 576, h: 1024 },
     },
     {
       name: "Pontcysyllte Aqueduct",
       description: "A UNESCO World Heritage Site — Thomas Telford's extraordinary canal aqueduct, walkable or by boat.",
-      video: "/videos/pontcysyllte-aqueduct.mp4",
+      media: { type: "video", src: "/videos/pontcysyllte-aqueduct.mp4", w: 3840, h: 2160 },
     },
     {
       name: "Castell Dinas Brân",
       description: "A ruined hilltop castle above the town with sweeping views over the valley — worth the climb.",
-      video: "/videos/castell-dinas-bran.mp4",
+      media: { type: "video", src: "/videos/castell-dinas-bran.mp4", w: 3840, h: 2160 },
     },
     {
       name: "Plas Newydd",
       description: "The quirky former home of the 'Ladies of Llangollen', with gardens open to visitors.",
-      video: "/videos/plas-newydd.mp4",
+      media: { type: "image", src: "/images/things-to-do/plas-newydd.jpg", w: 800, h: 600 },
     },
     {
       name: "Valle Crucis Abbey",
       description: "A beautifully ruined 13th-century Cistercian abbey just outside town.",
-      video: "/videos/valle-crucis-abbey.mp4",
+      media: { type: "image", src: "/images/things-to-do/valle-crucis-abbey.jpg", w: 1620, h: 1080 },
     },
     {
       name: "Horseshoe Pass & World's End",
       description: "A dramatic mountain road and limestone gorge a short drive up the valley — glorious on a clear day.",
-      video: "/videos/horseshoe-pass.mp4",
+      media: { type: "video", src: "/videos/horseshoe-pass.mp4", w: 3840, h: 2160 },
     },
     {
       name: "Chirk Castle",
       description: "A National Trust marcher-lord castle with formal gardens, a little further afield towards Chirk.",
+      media: { type: "image", src: "/images/things-to-do/chirk-castle.jpg", w: 2500, h: 1666 },
     },
   ],
 } as const;

@@ -50,3 +50,5 @@ next-env.d.ts
 /*.mp4
 /WhatsApp Image*
 /*.jpeg
+/*.jpg
+/*.png

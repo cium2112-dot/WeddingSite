@@ -1,27 +1,37 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
+
+type Media = { type: "video" | "image"; src: string; w: number; h: number };
+
+function posterFor(src: string) {
+  const base = src.split("/").pop()!.replace(/\.[^.]+$/, "");
+  return `/images/things-to-do/poster-${base}.jpg`;
+}
 
 export function ThingsToDoCard({
   name,
   description,
-  video,
+  media,
 }: {
   name: string;
   description: string;
-  video?: string;
+  media: Media;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(false);
+  const isVideo = media.type === "video";
+  const isPortrait = media.h > media.w;
 
   function start() {
-    if (!video) return;
+    if (!isVideo) return;
     setPlaying(true);
     videoRef.current?.play().catch(() => {});
   }
 
   function stop() {
-    if (!video) return;
+    if (!isVideo) return;
     setPlaying(false);
     videoRef.current?.pause();
     if (videoRef.current) videoRef.current.currentTime = 0;
@@ -29,61 +39,65 @@ export function ThingsToDoCard({
 
   return (
     <div
-      className="group relative overflow-hidden rounded-2xl border border-sage-200 bg-cream-50 p-5"
+      className="group"
       onMouseEnter={start}
       onMouseLeave={stop}
       onTouchStart={start}
       onTouchEnd={stop}
     >
-      {video && (
-        <>
-          <video
-            ref={videoRef}
-            src={video}
-            muted
-            loop
-            playsInline
-            preload="none"
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-              playing ? "opacity-100" : "opacity-0"
-            }`}
-          />
-          <div
-            className={`absolute inset-0 bg-ink-900/55 transition-opacity duration-500 ${
-              playing ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        </>
-      )}
-
-      <div className="relative">
-        <div className="flex items-center gap-2">
-          <p className={`font-display text-lg transition-colors ${playing ? "text-cream-50" : "text-sage-800"}`}>
-            {name}
-          </p>
-          {video && (
+      {/* Media frame carries the file's real aspect ratio, so nothing is
+          cropped. Portrait clips are capped and centred so they don't tower. */}
+      <div
+        className={`relative overflow-hidden rounded-2xl bg-sage-100 shadow-sm shadow-ink-900/10 ${
+          isPortrait ? "mx-auto w-full max-w-[19rem]" : "w-full"
+        }`}
+        style={{ aspectRatio: `${media.w} / ${media.h}` }}
+      >
+        {isVideo ? (
+          <>
+            <Image
+              src={posterFor(media.src)}
+              alt={name}
+              fill
+              sizes={isPortrait ? "(min-width: 640px) 19rem, 90vw" : "(min-width: 640px) 36rem, 90vw"}
+              className={`object-cover transition-opacity duration-500 ${playing ? "opacity-0" : "opacity-100"}`}
+            />
+            <video
+              ref={videoRef}
+              src={media.src}
+              muted
+              loop
+              playsInline
+              preload="none"
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+                playing ? "opacity-100" : "opacity-0"
+              }`}
+            />
             <span
-              className={`flex h-5 w-5 flex-none items-center justify-center rounded-full transition-colors ${
-                playing ? "bg-cream-50/20 text-cream-50" : "bg-sage-100 text-sage-600"
+              className={`absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-ink-900/45 text-cream-50 backdrop-blur-sm transition-opacity duration-300 ${
+                playing ? "opacity-0" : "opacity-100"
               }`}
               aria-hidden="true"
             >
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M8 5v14l11-7Z" />
               </svg>
             </span>
-          )}
-        </div>
-        <p className={`mt-1 transition-colors ${playing ? "text-cream-100" : "text-sage-600"}`}>{description}</p>
-        {video && (
-          <p
-            className={`mt-2 text-xs tracking-wide uppercase transition-opacity ${
-              playing ? "opacity-0" : "text-sage-400 opacity-100 group-hover:opacity-0"
-            }`}
-          >
-            Hover to preview
-          </p>
+          </>
+        ) : (
+          <Image
+            src={media.src}
+            alt={name}
+            fill
+            sizes={isPortrait ? "(min-width: 640px) 19rem, 90vw" : "(min-width: 640px) 36rem, 90vw"}
+            className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          />
         )}
+      </div>
+
+      <div className="mt-4 text-center">
+        <p className="font-display text-xl text-sage-800">{name}</p>
+        <p className="mx-auto mt-1.5 max-w-md text-[0.95rem] leading-relaxed text-sage-600">{description}</p>
       </div>
     </div>
   );
