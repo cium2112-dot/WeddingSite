@@ -160,3 +160,83 @@ h1, h2, h3, h4, .font-display {
   background: var(--color-sage-300);
   color: var(--color-ink-900);
 }
+
+/* ── Travel map: themed venue pin + Leaflet chrome ─────────────────────── */
+
+.venue-pin {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+.venue-pin__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(171, 92, 63, 0.35);
+  animation: venuePulse 2.8s var(--ease-editorial) infinite;
+}
+.venue-pin__dot {
+  position: absolute;
+  inset: 5px;
+  border-radius: 9999px;
+  background: var(--color-terracotta);
+  border: 3px solid var(--color-cream-50);
+  box-shadow: 0 3px 9px rgba(38, 48, 31, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes venuePulse {
+  0% { transform: scale(0.65); opacity: 0.7; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Warm the default Leaflet UI to the site palette (applies to every map). */
+.leaflet-container {
+  background: #eef1e6;
+  font-family: var(--font-body);
+}
+.leaflet-bar,
+.leaflet-bar a {
+  border-color: var(--color-sage-200);
+}
+.leaflet-bar a,
+.leaflet-control-zoom a {
+  background: var(--color-cream-50);
+  color: var(--color-sage-700);
+}
+.leaflet-bar a:hover {
+  background: var(--color-sage-100);
+  color: var(--color-sage-800);
+}
+.leaflet-popup-content-wrapper {
+  background: var(--color-cream-50);
+  color: var(--color-sage-800);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(38, 48, 31, 0.18);
+}
+.leaflet-popup-content {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.leaflet-popup-content strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+}
+.leaflet-popup-tip {
+  background: var(--color-cream-50);
+}
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--color-sage-500);
+}
+.leaflet-control-attribution {
+  background: rgba(253, 251, 245, 0.82) !important;
+  color: var(--color-sage-500);
+  border-top-left-radius: 8px;
+}
+.leaflet-control-attribution a {
+  color: var(--color-sage-600);
+}

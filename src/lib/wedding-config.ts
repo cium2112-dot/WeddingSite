@@ -70,7 +70,18 @@ export const weddingConfig = {
   allergyNotice:
     "Tyn Dŵr Hall is a nut-free venue so please do not bring any food containing nuts into the venue. Please still let us know about any allergies or dietary requirements in your RSVP — severe allergy information may be shared with the venue and caterers for food safety.",
   travel: {
-    parkingNote: "Tyn Dŵr Hall has plenty of onsite parking.",
+    parkingNote: "Tyn Dŵr Hall has plenty of free onsite parking, and you're welcome to leave a car overnight if you're staying nearby.",
+    // Approximate driving times to the venue from places guests are likely to
+    // travel from or via. mode drives the little icon on the Travel page.
+    journeyTimes: [
+      { place: "Chirk railway station", time: "15 min", mode: "rail" },
+      { place: "Ruabon railway station", time: "15 min", mode: "rail" },
+      { place: "Wrexham", time: "25 min", mode: "road" },
+      { place: "Chester", time: "45 min", mode: "road" },
+      { place: "Liverpool", time: "1 hr 15", mode: "road" },
+      { place: "Manchester", time: "1 hr 30", mode: "road" },
+      { place: "Birmingham", time: "1 hr 45", mode: "road" },
+    ] as const,
     taxiNote:
       "Taxis get busy around Llangollen on wedding days, especially for the carriages home at midnight — we'd recommend pre-booking your return journey as soon as you know your plans.",
     taxiContacts: [
