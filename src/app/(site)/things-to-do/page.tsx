@@ -18,7 +18,7 @@ export default function ThingsToDoPage() {
           </p>
         </Reveal>
 
-        <div className="mx-auto mt-14 max-w-xl space-y-16">
+        <div className="mx-auto mt-14 max-w-xl space-y-8">
           {weddingConfig.thingsToDo.map((item, i) => (
             <Reveal as="div" key={item.name} delay={i % 2 === 0 ? 0 : 90}>
               <ThingsToDoCard name={item.name} description={item.description} media={item.media} />

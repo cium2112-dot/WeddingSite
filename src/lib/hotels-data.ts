@@ -58,16 +58,6 @@ export const hotels: Hotel[] = [
     lng: -3.1308789,
   },
   {
-    id: "the-views-bandb",
-    name: "The Views Bed and Breakfast",
-    address: "3 Arfryn Villas, Hill Street, Llangollen, LL20 8HA",
-    url: "https://the-views-bed-and-breakfast.hotels-wales.com/en/",
-    notes: "B&B",
-    image: "/images/hotels/the-views-bandb.jpg",
-    lat: 52.968010,
-    lng: -3.16854,
-  },
-  {
     id: "riverbanc",
     name: "Riverbanc",
     address: "Riverbanc, Bridge Street, Llangollen, Denbighshire, LL20 8PF",

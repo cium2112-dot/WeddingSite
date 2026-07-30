@@ -1,7 +1,7 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { TableNames } from "@/components/home/TableNames";
-import { MemoriesGallery } from "@/components/home/MemoriesGallery";
+import { MemoriesFan } from "@/components/home/MemoriesFan";
 import { weddingConfig } from "@/lib/wedding-config";
 
 export const metadata = { title: "Our Story | Beth & Callum" };
@@ -42,8 +42,8 @@ export default function OurStoryPage() {
         </div>
       </div>
 
-      {/* Curated editorial gallery — a considered few, with the full set a
-          click away in the lightbox. */}
+      {/* A fan of polaroids — a considered few, with the full set a tap away
+          in the lightbox. */}
       <section className="px-6">
         <div className="mx-auto mt-24 max-w-5xl sm:mt-32">
           <Reveal className="text-center">
@@ -54,9 +54,9 @@ export default function OurStoryPage() {
               A few of our favourite moments together. Tap any photo to look closer.
             </p>
           </Reveal>
-          <Reveal delay={120} className="mt-12">
-            <MemoriesGallery />
-          </Reveal>
+          <div className="mt-10">
+            <MemoriesFan />
+          </div>
         </div>
       </section>
 
