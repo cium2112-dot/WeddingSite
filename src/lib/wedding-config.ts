@@ -20,7 +20,7 @@ export const weddingConfig = {
     addressLine2: "Llangollen",
     postcode: "LL20 8AR",
     fullAddress: "Tyn Dŵr Hall, Tyn Dŵr Road, Llangollen, LL20 8AR",
-    what3words: "crab.lizards.shifters",
+    what3words: "slippers.rollers.cassettes",
     nearestStation: "Chirk or Ruabon",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Tyn+D%C5%B5r+Hall+Llangollen+LL20+8AR",
     phone: "01978 884 664",
@@ -75,7 +75,7 @@ export const weddingConfig = {
     // travel from or via. mode drives the little icon on the Travel page.
     journeyTimes: [
       { place: "Chirk railway station", time: "15 min", mode: "rail" },
-      { place: "Ruabon railway station", time: "15 min", mode: "rail" },
+      { place: "Ruabon railway station", time: "20 min", mode: "rail" },
       { place: "Wrexham", time: "25 min", mode: "road" },
       { place: "Chester", time: "45 min", mode: "road" },
       { place: "Liverpool", time: "1 hr 15", mode: "road" },
@@ -85,16 +85,16 @@ export const weddingConfig = {
     taxiNote:
       "Taxis get busy around Llangollen on wedding days, especially for the carriages home at midnight — we'd recommend pre-booking your return journey as soon as you know your plans.",
     taxiContacts: [
-      { name: "Castle Taxis Llangollen", phone: "07904 276 580" },
-      { name: "Premier Cars / Premier Taxis Llangollen", phone: "01978 861 999" },
-      { name: "Owen Taxis (Corwen)", phone: "01490 412 792" },
-      // TODO (Beth & Callum): source suggested double-checking this one before publishing.
-      { name: "Berwyn Cars Llangollen", phone: "01978 861 107" },
-      { name: "WXM Prestige Taxis (Wrexham)", phone: "01978 357 777" },
-      { name: "Yellow Cars Wrexham", phone: "01978 286 286" },
       { name: "Take Me Wrexham", phone: "01978 842 000" },
-      { name: "Zed Cars (Cefn Mawr)", phone: "01978 810 222" },
-      { name: "Speedie Cars (Wrexham)", phone: "01978 262 829" },
+      { name: "Yellow Car Taxis", phone: "01978 286 286" },
+      { name: "Premier Cars Llangollen", phone: "01978 861 999" },
+      { name: "Wrexham & Prestige Taxis", phone: "01978 357 777" },
+      { name: "Speedy Cars Ltd", phone: "01978 262 829" },
+      // NOTE (Beth & Callum): Apollo's number was supplied as "019780 262626",
+      // which is one digit too long for a UK number — read here as
+      // 01978 262 626. Worth confirming before the invites go out.
+      { name: "Apollo Taxis Wrexham", phone: "01978 262 626" },
+      { name: "Marcel's Taxi", phone: "07546 775 261" },
     ],
   },
   // Nearby hotel list lives in src/lib/hotels-data.ts (feeds the

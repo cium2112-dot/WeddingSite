@@ -198,8 +198,8 @@ function TrainPanel() {
       <PanelHeading icon={<TrainIcon className="h-5 w-5" />} title="By train" />
       <p className="mt-5 text-[1.0625rem] leading-[1.8] text-sage-700">
         The nearest stations are <strong className="font-medium text-sage-800">Chirk</strong> and{" "}
-        <strong className="font-medium text-sage-800">Ruabon</strong>, both about fifteen minutes
-        from the venue. They sit on the Chester–Shrewsbury line, with connections from Wrexham,
+        <strong className="font-medium text-sage-800">Ruabon</strong>, both fifteen to twenty
+        minutes from the venue. They sit on the Chester–Shrewsbury line, with connections from Wrexham,
         Crewe and Birmingham.
       </p>
       <p className="mt-4 text-[1.0625rem] leading-[1.8] text-sage-700">

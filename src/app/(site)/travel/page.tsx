@@ -39,8 +39,9 @@ export default function TravelPage() {
 
         <Reveal delay={100} className="mx-auto mt-6 max-w-xl text-center text-[1.0625rem] leading-relaxed text-sage-700">
           <p>
-            Tyn Dŵr Hall sits in the wooded hills above Llangollen, in the Dee
-            Valley. Here&apos;s everything you need to find your way to us.
+            Tyn Dŵr Hall sits just outside Llangollen, tucked into its own
+            grounds in the Dee Valley — a few minutes from the town centre.
+            Here&apos;s everything you need to find your way to us.
           </p>
         </Reveal>
 
@@ -82,6 +83,28 @@ export default function TravelPage() {
                   <CopyButton value={venue.postcode} label="Copy postcode" />
                 </div>
               </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* ── Pre-book taxis notice: important enough to sit in the open ──── */}
+        <Reveal delay={80} className="mx-auto mt-8 max-w-2xl">
+          <div className="flex items-start gap-4 rounded-2xl border border-gold/30 bg-gold-soft/40 p-5 sm:p-6">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 8v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <circle cx="12" cy="16.5" r="1" fill="currentColor" />
+                <path d="M10.3 4.3 3.2 17a2 2 0 0 0 1.7 3h14.2a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <p className="font-display text-lg text-sage-800">Book your taxi home in advance</p>
+              <p className="mt-1 text-[0.95rem] leading-relaxed text-sage-700">
+                Taxis around Llangollen get very busy on wedding nights — especially
+                for the carriages home at midnight. Please pre-book your return
+                journey as soon as you know your plans. Firms are listed under{" "}
+                <span className="font-medium text-sage-800">By taxi</span> below.
+              </p>
             </div>
           </div>
         </Reveal>
