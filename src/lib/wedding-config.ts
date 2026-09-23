@@ -70,7 +70,13 @@ export const weddingConfig = {
   allergyNotice:
     "Tyn Dŵr Hall is a nut-free venue so please do not bring any food containing nuts into the venue. Please still let us know about any allergies or dietary requirements in your RSVP — severe allergy information may be shared with the venue and caterers for food safety.",
   travel: {
-    parkingNote: "Tyn Dŵr Hall has plenty of free onsite parking, and you're welcome to leave a car overnight if you're staying nearby.",
+    parkingNote: "There's plenty of free parking right at the venue — no need to pre-book.",
+    parkingDetails: [
+      "Space for 120 cars in the main car park.",
+      "Reserved spaces in the courtyard, right by the entrance, for the couple and main party.",
+      "Priority / disabled parking, plus EV charging for two cars.",
+      "If you leave a car overnight, please collect it by 10am the next morning.",
+    ],
     // Approximate driving times to the venue from places guests are likely to
     // travel from or via. mode drives the little icon on the Travel page.
     journeyTimes: [

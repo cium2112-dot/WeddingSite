@@ -182,11 +182,24 @@ function CarPanel() {
         </div>
       </div>
 
-      <div className="mt-5 flex items-start gap-3 rounded-2xl border border-gold-soft bg-gold-soft/40 p-4">
-        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-gold/50 font-display text-sm font-semibold text-gold">
-          P
-        </span>
-        <p className="text-[0.95rem] leading-relaxed text-sage-700">{travel.parkingNote}</p>
+      <div className="mt-5 rounded-2xl border border-gold-soft bg-gold-soft/40 p-4">
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-gold/50 font-display text-sm font-semibold text-gold">
+            P
+          </span>
+          <div>
+            <p className="text-[0.95rem] font-medium text-sage-800">Parking</p>
+            <p className="mt-0.5 text-[0.95rem] leading-relaxed text-sage-700">{travel.parkingNote}</p>
+          </div>
+        </div>
+        <ul className="mt-3 space-y-2 pl-10">
+          {travel.parkingDetails.map((d) => (
+            <li key={d} className="flex items-start gap-2.5 text-[0.9rem] leading-relaxed text-sage-700">
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+              {d}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

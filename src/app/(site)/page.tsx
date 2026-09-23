@@ -83,7 +83,13 @@ export default function HomePage() {
 
       <section className="px-6 py-24 sm:py-32">
         <SectionHeading eyebrow="A glimpse of the day" title="Tyn Dŵr Hall" />
-        <Reveal delay={120} className="mt-14">
+        <Reveal delay={100} className="mx-auto mt-6 max-w-xl text-center text-[1.0625rem] leading-relaxed text-sage-700">
+          <p>
+            A Victorian country house set in its own grounds in the Dee Valley,
+            just outside Llangollen — where we&apos;ll be saying &ldquo;I do&rdquo;.
+          </p>
+        </Reveal>
+        <Reveal delay={140} className="mt-14">
           <VenueGallery />
         </Reveal>
       </section>

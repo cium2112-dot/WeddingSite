@@ -1,26 +1,33 @@
 import Image from "next/image";
 
+// Real pixel dimensions are baked in so each photo keeps its natural aspect
+// ratio in the masonry — nothing is cropped. Ordered to balance the tall
+// portraits against the wider shots as the columns fill.
 const PHOTOS = [
-  { src: "/images/venue/tyndwr-4.jpg", alt: "Tyn Dŵr Hall on a bright summer day", className: "sm:col-span-3 sm:row-span-2" },
-  { src: "/images/venue/tyndwr-1.jpg", alt: "Tyn Dŵr Hall glimpsed through the trees", className: "sm:col-span-2 sm:row-span-3" },
-  { src: "/images/venue/tyndwr-2.jpg", alt: "The reception room at Tyn Dŵr Hall, set for a wedding breakfast", className: "sm:col-span-3 sm:row-span-2" },
-  { src: "/images/venue/tyndwr-3.jpg", alt: "The gardens and lawn at Tyn Dŵr Hall", className: "sm:col-span-2 sm:row-span-2" },
+  { src: "/images/venue/tyndwr-drone.jpg", alt: "Tyn Dŵr Hall and its grounds from above", w: 768, h: 1075 },
+  { src: "/images/venue/tyndwr-4.jpg", alt: "Tyn Dŵr Hall on a bright summer day", w: 1024, h: 438 },
+  { src: "/images/venue/tyndwr-2.jpg", alt: "The reception room at Tyn Dŵr Hall, set for a wedding breakfast", w: 1024, h: 683 },
+  { src: "/images/venue/tyndwr-1.jpg", alt: "Tyn Dŵr Hall glimpsed through the trees", w: 768, h: 1152 },
+  { src: "/images/venue/tyndwr-spring.jpg", alt: "The gardens at Tyn Dŵr Hall in spring", w: 768, h: 512 },
+  { src: "/images/venue/tyndwr-3.jpg", alt: "The gardens and lawn at Tyn Dŵr Hall", w: 1440, h: 735 },
+  { src: "/images/venue/tyndwr-celebration.jpg", alt: "A wedding celebration at Tyn Dŵr Hall", w: 640, h: 427 },
 ];
 
 export function VenueGallery() {
   return (
-    <div className="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-5 sm:auto-rows-[110px]">
+    <div className="mx-auto max-w-5xl gap-4 [column-count:1] sm:[column-count:2] lg:[column-count:3]">
       {PHOTOS.map((photo) => (
         <div
           key={photo.src}
-          className={`group relative h-56 overflow-hidden rounded-2xl sm:h-auto ${photo.className}`}
+          className="group mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-sage-200/60 shadow-sm shadow-ink-900/10 transition-shadow duration-500 hover:shadow-lg hover:shadow-ink-900/15"
         >
           <Image
             src={photo.src}
             alt={photo.alt}
-            fill
-            sizes="(min-width: 640px) 40vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            width={photo.w}
+            height={photo.h}
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+            className="h-auto w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
         </div>
       ))}
