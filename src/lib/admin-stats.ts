@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { getHeadcount } from "@/lib/headcount";
 
 export async function getAllHouseholds() {
   return prisma.household.findMany({
@@ -14,15 +15,14 @@ export async function getDashboardStats() {
   const totalInvited = guests.length;
   const attending = guests.filter((g) => g.attending === true);
   const declined = guests.filter((g) => g.attending === false);
-  const dayGuests = guests.filter((g) => g.inviteType === "DAY");
-  const eveningGuests = guests.filter((g) => g.inviteType === "EVENING");
   const nonResponders = households.filter((h) => h.guests.some((g) => g.attending === null));
   const responded = households.filter((h) => h.guests.every((g) => g.attending !== null));
 
-  const mealTotals: Record<string, number> = {};
+  const mealTotals: Record<string, { adults: number; children: number }> = {};
   for (const g of attending) {
     if (g.mealChoice) {
-      mealTotals[g.mealChoice] = (mealTotals[g.mealChoice] ?? 0) + 1;
+      const meal = (mealTotals[g.mealChoice] ??= { adults: 0, children: 0 });
+      meal[g.isChild ? "children" : "adults"] += 1;
     }
   }
 
@@ -40,11 +40,11 @@ export async function getDashboardStats() {
     households,
     totalHouseholds: households.length,
     totalInvited,
+    guests,
+    headcount: getHeadcount(guests),
     respondedHouseholds: households.length - nonResponders.length,
     attendingCount: attending.length,
     declinedCount: declined.length,
-    dayGuestCount: dayGuests.length,
-    eveningGuestCount: eveningGuests.length,
     mealTotals,
     allergyList,
     accommodationHouseholds,

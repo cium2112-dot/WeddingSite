@@ -6,8 +6,14 @@ import { Button } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { HouseholdEditor, HouseholdDraft, GuestDraft } from "@/components/admin/HouseholdEditor";
 import type { Guest, Household } from "@prisma/client";
+import { describeAges } from "@/lib/headcount";
 
 type HouseholdWithGuests = Household & { guests: Guest[] };
+
+const ages = (guests: Guest[]) => {
+  const children = guests.filter((g) => g.isChild).length;
+  return describeAges(guests.length - children, children);
+};
 
 const emptyDraft = (): HouseholdDraft => ({
   label: "",
@@ -40,6 +46,8 @@ export function GuestManager({ households }: { households: HouseholdWithGuests[]
   const [adding, setAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const allGuests = households.flatMap((h) => h.guests);
 
   async function handleCreate(draft: HouseholdDraft) {
     setSaving(true);
@@ -107,7 +115,12 @@ export function GuestManager({ households }: { households: HouseholdWithGuests[]
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-2xl text-sage-800">Guests</h1>
+        <div>
+          <h1 className="font-display text-2xl text-sage-800">Guests</h1>
+          <p className="mt-1 text-sm text-sage-600">
+            {households.length} households · {allGuests.length} guests ({ages(allGuests)})
+          </p>
+        </div>
         {!adding && (
           <Button onClick={() => setAdding(true)} className="text-sm">
             + Add household
@@ -139,6 +152,7 @@ export function GuestManager({ households }: { households: HouseholdWithGuests[]
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-display text-lg text-sage-800">{h.label}</p>
+                    <p className="text-sm text-sage-600">{ages(h.guests)}</p>
                     <div className="mt-1 flex items-center gap-2 text-sm text-sage-600">
                       <span className="tracking-widest">{h.code}</span>
                       <CopyButton value={h.code} label="Copy code" />
