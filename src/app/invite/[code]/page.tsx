@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnvelopeInvite } from "@/components/invite/EnvelopeInvite";
+import { RememberGuest } from "@/components/guest/RememberGuest";
 import { FoliageDivider } from "@/components/decorative/FoliageDivider";
 import { ButtonLink } from "@/components/ui/Button";
 import { getHouseholdByCode } from "@/lib/households";
@@ -31,6 +32,7 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
 
   return (
     <main className="px-4 pt-4 sm:px-6">
+      <RememberGuest code={d.code} names={d.greetingNames} />
       <h1 className="sr-only">
         Wedding invitation from {d.coupleNames} for {d.greetingNames}
       </h1>

@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { getHouseholdByCode, isPastRsvpDeadline } from "@/lib/households";
 import { RsvpForm } from "@/components/rsvp/RsvpForm";
+import { RememberGuest } from "@/components/guest/RememberGuest";
+import { NotYouButton } from "@/components/guest/NotYouButton";
+import { joinNames } from "@/lib/names";
 import { ButtonLink } from "@/components/ui/Button";
 import { weddingConfig } from "@/lib/wedding-config";
 
@@ -26,12 +29,18 @@ export default async function HouseholdRsvpPage({
   }
 
   const deadlinePassed = isPastRsvpDeadline();
+  const names = joinNames(household.guests.map((g) => g.firstName));
 
   return (
     <div className="px-6 py-12 sm:py-16">
+      <RememberGuest code={household.code} names={names} />
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-xs font-semibold tracking-[0.3em] text-sage-500 uppercase">RSVP</p>
         <h1 className="mt-3 font-display text-3xl text-sage-800 sm:text-4xl">{household.label}</h1>
+        <p className="mt-3 text-sage-700">
+          Hello, <span className="font-display text-lg italic">{names}</span>
+          <NotYouButton className="ml-3 text-sm text-sage-500" />
+        </p>
         {!deadlinePassed && (
           <p className="mt-3 text-sm text-sage-600">
             Please reply by {weddingConfig.rsvpDeadline.display}. You can edit

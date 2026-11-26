@@ -1,108 +1,142 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { normalizeCode } from "@/lib/codes";
 import { WhereToStay } from "@/components/accommodation/WhereToStay";
+import { forgetGuest, readRememberedGuest, rememberGuest } from "@/lib/remembered-guest";
 
-const STORAGE_KEY = "bcw_accommodation_code";
+type Found = { code: string; names: string };
 
 type FlowState =
   | { kind: "entry" }
   | { kind: "checking" }
-  | { kind: "eligible"; room: string | null; bookingUrl: string; pin: string }
-  | { kind: "ineligible" }
+  | ({ kind: "eligible"; room: string | null; bookingUrl: string; pin: string } & Found)
+  | ({ kind: "ineligible" } & Found)
   | { kind: "notfound" }
   | { kind: "error" };
 
-export function AccommodationCodeCheck({ initialCode = "" }: { initialCode?: string }) {
-  const [code, setCode] = useState(initialCode);
-  const [state, setState] = useState<FlowState>({ kind: "entry" });
+export function AccommodationCodeCheck({
+  initialCode = "",
+  rsvp,
+}: {
+  initialCode?: string;
+  /** Set when the guest has just been sent here by submitting their RSVP. */
+  rsvp?: "saved" | "declined";
+}) {
+  const router = useRouter();
+  const [code, setCode] = useState("");
+  const [state, setState] = useState<FlowState>({ kind: "checking" });
+  const [justReplied, setJustReplied] = useState(rsvp);
 
   async function check(rawCode: string) {
     const normalized = normalizeCode(rawCode);
-    if (!normalized) return;
+    if (!normalized) return setState({ kind: "entry" });
 
     setState({ kind: "checking" });
     try {
-      const res = await fetch(`/api/accommodation/${normalized}`);
+      const res = await fetch(`/api/accommodation/${encodeURIComponent(normalized)}`);
       const body = await res.json();
 
+      if (!res.ok) return setState({ kind: "error" });
       if (!body.found) {
-        setState({ kind: "notfound" });
-        return;
+        if (readRememberedGuest()?.code === normalized) forgetGuest();
+        return setState({ kind: "notfound" });
       }
 
-      localStorage.setItem(STORAGE_KEY, normalized);
+      const found = { code: normalized, names: body.names as string };
+      rememberGuest(found);
 
-      if (body.eligible) {
-        setState({ kind: "eligible", room: body.room, bookingUrl: body.bookingUrl, pin: body.pin });
-      } else {
-        setState({ kind: "ineligible" });
-      }
+      setState(
+        body.eligible
+          ? { kind: "eligible", room: body.room, bookingUrl: body.bookingUrl, pin: body.pin, ...found }
+          : { kind: "ineligible", ...found }
+      );
     } catch {
       setState({ kind: "error" });
     }
   }
 
+  // A code in the link wins over the one remembered on this device.
   useEffect(() => {
-    const remembered = initialCode || localStorage.getItem(STORAGE_KEY);
-    if (remembered) {
-      // Deferred a tick so the initial state update isn't synchronous
-      // within the effect body (avoids a cascading-render footgun).
-      queueMicrotask(() => check(remembered));
-    }
+    // Deferred a tick so the initial state update isn't synchronous within the
+    // effect body (avoids a cascading-render footgun).
+    queueMicrotask(() => check(initialCode || readRememberedGuest()?.code || ""));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function forgetCode() {
-    localStorage.removeItem(STORAGE_KEY);
+  function notYou() {
+    forgetGuest();
     setCode("");
+    setJustReplied(undefined);
     setState({ kind: "entry" });
+    // Drop ?code= from the address so refreshing doesn't bring it back.
+    router.replace("/accommodation", { scroll: false });
   }
 
-  if (state.kind === "eligible") {
+  if (state.kind === "eligible" || state.kind === "ineligible") {
     return (
-      <div className="mx-auto max-w-xl space-y-3">
-        <div className="rounded-2xl border border-sage-200 bg-cream-50 p-8 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] text-sage-500 uppercase">Staying in the house</p>
-          <p className="mt-3 font-display text-2xl text-sage-800">
-            {state.room ? `You've been allocated the ${state.room} room` : "You've been allocated a room"}
-          </p>
-          <p className="mt-1 text-sage-600">in Tyn Dŵr Hall.</p>
-          <p className="mx-auto mt-4 max-w-sm text-sm text-sage-700">
-            Please follow the link below to book your room and make payment.
-            If you don&apos;t want or need the room, let Callum &amp; Beth
-            know as soon as possible so it can be re-allocated.
-          </p>
+      <div className="space-y-6">
+        {justReplied && (
+          <div className="mx-auto max-w-xl animate-fade-up rounded-2xl border border-gold/30 bg-gold-soft/40 p-5 text-center" role="status">
+            <p className="font-display text-xl text-sage-800">
+              {justReplied === "saved" ? "Thank you, your RSVP is saved" : "Thank you for letting us know"}
+            </p>
+            <p className="mt-1 text-sm text-sage-700">
+              {justReplied === "saved"
+                ? "Next, here's where you can stay."
+                : "We'll miss you. If your plans change, you can update your reply."}{" "}
+              <Link href={`/rsvp/${state.code}`} className="underline underline-offset-4">
+                Edit your RSVP
+              </Link>
+            </p>
+          </div>
+        )}
 
-          <a
-            href={state.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-block w-full max-w-xs rounded-full bg-sage-700 px-8 py-4 text-base font-semibold text-cream-50 shadow-md transition-colors hover:bg-sage-800 sm:w-auto"
+        <div id="your-stay" className="text-center">
+          <p className="font-display text-2xl font-light text-sage-800">
+            Hello, <span className="italic">{state.names}</span>
+          </p>
+          <button
+            type="button"
+            onClick={notYou}
+            className="mt-1 cursor-pointer text-sm text-sage-500 underline underline-offset-4 hover:text-sage-800"
           >
-            Book your room →
-          </a>
-
-          <p className="mt-4 text-sm text-sage-600">
-            Site PIN <span className="ml-1 rounded-full bg-sage-100 px-3 py-1 font-semibold tracking-[0.2em] text-sage-800">{state.pin}</span>
-          </p>
+            Not you? Enter a different code
+          </button>
         </div>
-        <button type="button" onClick={forgetCode} className="mx-auto block cursor-pointer text-xs text-sage-500 underline">
-          Not you? Enter a different code
-        </button>
-      </div>
-    );
-  }
 
-  if (state.kind === "ineligible") {
-    return (
-      <div className="space-y-4">
-        <WhereToStay />
-        <button type="button" onClick={forgetCode} className="mx-auto block cursor-pointer text-xs text-sage-500 underline">
-          Not you? Enter a different code
-        </button>
+        {state.kind === "ineligible" ? (
+          <WhereToStay />
+        ) : (
+          <div className="mx-auto max-w-xl rounded-2xl border border-sage-200 bg-cream-50 p-8 text-center">
+            <p className="text-xs font-semibold tracking-[0.2em] text-sage-500 uppercase">Staying in the house</p>
+            <p className="mt-3 font-display text-2xl text-sage-800">
+              {state.room ? `You've been allocated the ${state.room} room` : "You've been allocated a room"}
+            </p>
+            <p className="mt-1 text-sage-600">in Tyn Dŵr Hall.</p>
+            <p className="mx-auto mt-4 max-w-sm text-sm text-sage-700">
+              Please follow the link below to book your room and make payment.
+              If you don&apos;t want or need the room, let Callum &amp; Beth
+              know as soon as possible so it can be re-allocated.
+            </p>
+
+            <a
+              href={state.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-block w-full max-w-xs rounded-full bg-sage-700 px-8 py-4 text-base font-semibold text-cream-50 shadow-md transition-colors hover:bg-sage-800 sm:w-auto"
+            >
+              Book your room →
+            </a>
+
+            <p className="mt-4 text-sm text-sage-600">
+              Site PIN <span className="ml-1 rounded-full bg-sage-100 px-3 py-1 font-semibold tracking-[0.2em] text-sage-800">{state.pin}</span>
+            </p>
+          </div>
+        )}
       </div>
     );
   }
@@ -121,6 +155,7 @@ export function AccommodationCodeCheck({ initialCode = "" }: { initialCode?: str
           value={code}
           onChange={(e) => setCode(e.target.value)}
           placeholder="Invitation code"
+          aria-label="Invitation code"
           autoCapitalize="characters"
           className="flex-1 rounded-xl border border-sage-300 bg-cream-50 px-4 py-2 text-center tracking-[0.15em] text-sage-800 uppercase focus:border-sage-600 focus:outline-none"
         />

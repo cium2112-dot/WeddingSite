@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { weddingConfig } from "@/lib/wedding-config";
+import { rememberGuest } from "@/lib/remembered-guest";
+import { joinNames } from "@/lib/names";
 import type { Guest, Household } from "@prisma/client";
 
 type GuestState = {
@@ -47,6 +49,7 @@ export function RsvpForm({
 }: {
   household: Household & { guests: Guest[] };
 }) {
+  const router = useRouter();
   const [guests, setGuests] = useState<GuestState[]>(
     household.guests.map((g) => ({
       id: g.id,
@@ -94,35 +97,28 @@ export function RsvpForm({
         messageToCouple,
         contactEmail,
       }),
-    });
+    }).catch(() => null);
 
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
+    if (!res?.ok) {
+      const body = (await res?.json().catch(() => null)) ?? {};
       setStatus("error");
       setError(body.error ?? "Something went wrong — please try again.");
       return;
     }
 
     setStatus("saved");
+
+    // Every guest goes on to their accommodation once they've replied.
+    rememberGuest({ code: household.code, names: joinNames(household.guests.map((g) => g.firstName)) });
+    const reply = guests.some((g) => g.attending) ? "saved" : "declined";
+    router.push(`/accommodation?code=${household.code}&rsvp=${reply}`);
   }
 
   if (status === "saved") {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-sage-200 bg-cream-50 p-8 text-center">
+      <div className="mx-auto max-w-lg rounded-2xl border border-sage-200 bg-cream-50 p-8 text-center" role="status">
         <h2 className="font-display text-2xl text-sage-800">Thank you!</h2>
-        <p className="mt-3 text-sage-700">
-          Your RSVP has been saved. You can come back and update it anytime
-          using this same link before {weddingConfig.rsvpDeadline.display}.
-        </p>
-        {household.accommodationEligible && (
-          <p className="mt-4 text-sm text-sage-600">
-            Looking for onsite accommodation details? Visit the{" "}
-            <Link href={`/accommodation?code=${household.code}`} className="underline">
-              accommodation page
-            </Link>
-            .
-          </p>
-        )}
+        <p className="mt-3 text-sage-700">Your RSVP is saved. Taking you to your accommodation…</p>
       </div>
     );
   }

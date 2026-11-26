@@ -2,6 +2,7 @@
 // email, the online invitation page and the calendar file. Server-side only:
 // it imports weddingConfig, which also holds private booking details.
 import { weddingConfig } from "@/lib/wedding-config";
+import { joinNames } from "@/lib/names";
 import type { Guest, Household } from "@prisma/client";
 
 export type HouseholdForInvite = Household & { guests: Guest[] };
@@ -15,12 +16,6 @@ export type InviteGroup = {
 };
 
 export type InviteDetails = ReturnType<typeof buildInviteDetails>;
-
-/** "Tom", "Tom & Sarah", "Tom, Sarah & Lily" */
-export function joinNames(names: string[]): string {
-  if (names.length <= 1) return names[0] ?? "";
-  return `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
-}
 
 // Bump ?v= whenever the GIF is re-rendered: email apps cache images by address.
 export const GIF_PATH = "/images/invite/envelope-open.gif?v=2";
@@ -102,7 +97,7 @@ export function buildInviteDetails(household: HouseholdForInvite, siteUrl: strin
       rsvp: `${base}/rsvp/${household.code}`,
       website: base,
       travel: `${base}/travel`,
-      stay: `${base}/accommodation`,
+      stay: `${base}/accommodation?code=${household.code}`,
       faqs: `${base}/faqs`,
       directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location)}`,
       googleCalendar: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(

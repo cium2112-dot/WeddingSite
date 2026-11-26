@@ -75,7 +75,7 @@ export function WhereToStay() {
           })}
         </div>
 
-        <div className="relative order-1 h-[360px] flex-1 overflow-hidden rounded-2xl border border-sage-200 md:order-2 md:h-[560px]">
+        <div className="relative order-1 h-[360px] overflow-hidden rounded-2xl border border-sage-200 md:order-2 md:h-[560px] md:flex-1">
           <HotelMap activeId={activeId} onSelect={setActiveId} />
 
           {activeId && (

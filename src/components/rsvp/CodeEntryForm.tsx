@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { forgetGuest, useRememberedGuest } from "@/lib/remembered-guest";
 import { normalizeCode } from "@/lib/codes";
 
 export function CodeEntryForm() {
@@ -10,6 +11,7 @@ export function CodeEntryForm() {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
+  const guest = useRememberedGuest();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -27,6 +29,25 @@ export function CodeEntryForm() {
       return;
     }
     router.push(`/rsvp/${normalized}`);
+  }
+
+  if (guest) {
+    return (
+      <div className="mx-auto mt-8 max-w-sm rounded-2xl border border-sage-200 bg-cream-50 p-7">
+        <p className="text-sm text-sage-500">Welcome back</p>
+        <p className="mt-1 font-display text-2xl font-light text-sage-800 italic">{guest.names}</p>
+        <ButtonLink href={`/rsvp/${guest.code}`} className="mt-5 w-full">
+          Continue to your RSVP
+        </ButtonLink>
+        <button
+          type="button"
+          onClick={forgetGuest}
+          className="mt-4 cursor-pointer text-sm text-sage-500 underline underline-offset-4 hover:text-sage-800"
+        >
+          Not you? Enter a different code
+        </button>
+      </div>
+    );
   }
 
   return (
