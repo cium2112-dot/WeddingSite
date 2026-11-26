@@ -3,8 +3,9 @@ import { prisma } from "@/lib/prisma";
 
 // Wipes every RSVP response back to a clean slate for testing — clears
 // attending/meal/allergies/accessibility per guest and song
-// request/message/contact email/responded timestamps per household.
-// Households, guests, codes, and accommodation allocation are untouched.
+// request/message/responded timestamps per household. Households, guests,
+// codes, email addresses, invite status and accommodation allocation are
+// untouched.
 export async function POST() {
   await prisma.$transaction([
     prisma.guest.updateMany({
@@ -19,7 +20,6 @@ export async function POST() {
       data: {
         songRequest: null,
         messageToCouple: null,
-        contactEmail: null,
         respondedAt: null,
         lastEditedAt: null,
       },

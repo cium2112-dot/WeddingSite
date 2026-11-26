@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { HouseholdEditor, HouseholdDraft, GuestDraft } from "@/components/admin/HouseholdEditor";
+import { InviteDialog } from "@/components/admin/InviteDialog";
 import type { Guest, Household } from "@prisma/client";
 import { describeAges } from "@/lib/headcount";
 
@@ -41,13 +42,46 @@ function toDraft(h: HouseholdWithGuests): HouseholdDraft {
   };
 }
 
+const FILTERS = [
+  { id: "all", label: "All", match: () => true },
+  { id: "to-invite", label: "Not invited", match: (h: HouseholdWithGuests) => !h.invitedAt },
+  { id: "invited", label: "Invited", match: (h: HouseholdWithGuests) => !!h.invitedAt },
+  { id: "no-email", label: "No email", match: (h: HouseholdWithGuests) => !h.contactEmail },
+] as const;
+
+// Fixed time zone so the server and browser render the same date.
+const shortDate = (date: Date) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" }).format(date);
+
 export function GuestManager({ households }: { households: HouseholdWithGuests[] }) {
   const router = useRouter();
   const [adding, setAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [invitingId, setInvitingId] = useState<string | null>(null);
+  const [filterId, setFilterId] = useState<(typeof FILTERS)[number]["id"]>("all");
+  const [search, setSearch] = useState("");
 
   const allGuests = households.flatMap((h) => h.guests);
+  const inviting = households.find((h) => h.id === invitingId);
+  const filter = FILTERS.find((f) => f.id === filterId)!;
+  const query = search.trim().toLowerCase();
+  const visible = households.filter(
+    (h) =>
+      (h.id === editingId || filter.match(h)) &&
+      (!query ||
+        [h.label, h.code, h.contactEmail ?? "", ...h.guests.map((g) => `${g.firstName} ${g.lastName}`)]
+          .join(" ")
+          .toLowerCase()
+          .includes(query))
+  );
+
+  async function handleResetInvite(id: string, label: string) {
+    if (!confirm(`Reset "${label}" to not invited? This doesn't unsend an email you've already sent.`)) return;
+    const res = await fetch(`/api/admin/guests/${id}/invite`, { method: "DELETE" });
+    if (!res.ok) alert("Couldn't reset the invitation. Please try again.");
+    router.refresh();
+  }
 
   async function handleCreate(draft: HouseholdDraft) {
     setSaving(true);
@@ -137,8 +171,44 @@ export function GuestManager({ households }: { households: HouseholdWithGuests[]
         />
       )}
 
+      <div className="flex flex-wrap items-center gap-2">
+        {FILTERS.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            aria-pressed={f.id === filterId}
+            onClick={() => setFilterId(f.id)}
+            className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors ${
+              f.id === filterId
+                ? "border-sage-700 bg-sage-700 text-cream-50"
+                : "border-sage-300 bg-cream-50 text-sage-700 hover:bg-sage-100"
+            }`}
+          >
+            {f.label} <span className="tabular-nums">({households.filter(f.match).length})</span>
+          </button>
+        ))}
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search name, code or email"
+          aria-label="Search households"
+          className="min-w-52 flex-1 rounded-full border border-sage-300 bg-cream-50 px-4 py-2 text-sm text-sage-800 focus:border-sage-600 focus:outline-none"
+        />
+      </div>
+
+      {inviting && (
+        <InviteDialog
+          key={inviting.id}
+          household={inviting}
+          onClose={() => setInvitingId(null)}
+          onChanged={() => router.refresh()}
+        />
+      )}
+
       <div className="space-y-3">
-        {households.map((h) => (
+        {visible.length === 0 && <p className="text-sm text-sage-600">No households match.</p>}
+        {visible.map((h) => (
           <div key={h.id} className="rounded-2xl border border-sage-200 bg-cream-50 p-5">
             {editingId === h.id ? (
               <HouseholdEditor
@@ -153,6 +223,9 @@ export function GuestManager({ households }: { households: HouseholdWithGuests[]
                   <div>
                     <p className="font-display text-lg text-sage-800">{h.label}</p>
                     <p className="text-sm text-sage-600">{ages(h.guests)}</p>
+                    <p className={`text-sm break-all ${h.contactEmail ? "text-sage-600" : "text-terracotta"}`}>
+                      {h.contactEmail ?? "No email yet"}
+                    </p>
                     <div className="mt-1 flex items-center gap-2 text-sm text-sage-600">
                       <span className="tracking-widest">{h.code}</span>
                       <CopyButton value={h.code} label="Copy code" />
@@ -161,7 +234,36 @@ export function GuestManager({ households }: { households: HouseholdWithGuests[]
                       )}
                     </div>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {h.invitedAt ? (
+                      <>
+                        <span className="rounded-full bg-sage-700 px-3 py-1 text-xs text-cream-50">
+                          ✓ Invited {shortDate(h.invitedAt)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setInvitingId(h.id)}
+                          className="cursor-pointer rounded-full px-2 py-1 text-xs text-sage-700 underline"
+                        >
+                          View
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleResetInvite(h.id, h.label)}
+                          className="cursor-pointer rounded-full px-2 py-1 text-xs text-sage-700 underline"
+                        >
+                          Reset
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setInvitingId(h.id)}
+                        className="cursor-pointer rounded-full border border-sage-700 bg-sage-700 px-4 py-1 text-xs font-semibold text-cream-50 hover:bg-sage-800"
+                      >
+                        ✉ Invite
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setEditingId(h.id)}

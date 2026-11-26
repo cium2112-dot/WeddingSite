@@ -140,7 +140,7 @@ export function HouseholdEditor({
         )}
         <p className="text-xs text-sage-500">
           The booking link and PIN are the same for every main-house room —
-          edit them in src/lib/wedding-config.ts, not per household.
+          edit them in src/lib/accommodation-booking.ts, not per household.
         </p>
       </div>
 

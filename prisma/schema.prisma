@@ -20,6 +20,7 @@ model Household {
   accommodationPin      String?
   songRequest           String?
   messageToCouple       String?
+  invitedAt             DateTime?
   respondedAt           DateTime?
   lastEditedAt          DateTime?
   createdAt             DateTime  @default(now())

@@ -67,6 +67,11 @@ export default async function AdminDashboardPage() {
           detail={`of ${stats.totalHouseholds}`}
         />
         <StatTile label="Accommodation households" value={stats.accommodationHouseholds.length} />
+        <StatTile
+          label="Invitations sent"
+          value={stats.households.filter((h) => h.invitedAt).length}
+          detail={`of ${stats.totalHouseholds} households`}
+        />
       </div>
 
       <div>

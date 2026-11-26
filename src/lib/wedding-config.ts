@@ -27,13 +27,6 @@ export const weddingConfig = {
     email: "weddings@tyndwrhall.co.uk",
     website: "https://www.tyndwrhall.co.uk",
   },
-  // Shared onsite accommodation booking details — same link/PIN for every
-  // main-house-eligible household (see src/lib/households.ts / the
-  // accommodation API route for who qualifies).
-  accommodation: {
-    bookingUrl: "https://mywedding.tyndwrhall.co.uk/?token=2hfAP6oW9Lyq",
-    pin: "5938",
-  },
   timeline: [
     { time: "12:00", title: "Guest Arrival", description: "Doors open, Dickens Bar opens, check-in begins." },
     { time: "13:00", title: "Ceremony", description: "Inside, with two readings." },

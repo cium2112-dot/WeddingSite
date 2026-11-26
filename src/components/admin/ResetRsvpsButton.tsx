@@ -9,7 +9,7 @@ export function ResetRsvpsButton() {
 
   async function handleReset() {
     const confirmed = confirm(
-      "Reset every RSVP response? This clears all attending/meal/allergy answers, song requests, messages and contact emails for every household — but keeps the guest list, codes, and accommodation allocations. This can't be undone."
+      "Reset every RSVP response? This clears all attending/meal/allergy answers, song requests and messages for every household — but keeps the guest list, codes, email addresses, invite status and accommodation allocations. This can't be undone."
     );
     if (!confirmed) return;
 

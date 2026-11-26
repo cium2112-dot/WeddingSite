@@ -175,7 +175,7 @@ function CarPanel() {
               rel="noopener noreferrer"
               className="font-display text-lg text-sage-800 underline decoration-sage-300 underline-offset-4 transition-colors hover:text-sage-600"
             >
-              ///{venue.what3words}
+              {`///${venue.what3words}`}
             </a>
             <CopyButton value={`///${venue.what3words}`} label="Copy" />
           </div>

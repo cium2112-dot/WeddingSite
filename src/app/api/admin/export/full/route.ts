@@ -21,6 +21,7 @@ export async function GET() {
       h.messageToCouple ?? "",
       h.accommodationEligible ? "Yes" : "No",
       h.respondedAt ? h.respondedAt.toISOString() : "",
+      h.invitedAt ? h.invitedAt.toISOString() : "",
     ])
   );
 
@@ -41,6 +42,7 @@ export async function GET() {
       "Message to couple",
       "Accommodation eligible",
       "Responded at",
+      "Invited at",
     ],
     rows
   );

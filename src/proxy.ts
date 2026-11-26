@@ -20,9 +20,11 @@ export async function proxy(req: NextRequest) {
     }
   }
 
-  if (pathname.startsWith("/api/rsvp/") || pathname.startsWith("/api/accommodation/")) {
+  const isInvite = pathname.startsWith("/invite/");
+  if (isInvite || pathname.startsWith("/api/rsvp/") || pathname.startsWith("/api/accommodation/")) {
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-    if (isRateLimited(`${ip}:${pathname.split("/")[2]}`)) {
+    // One bucket per area, never per code, so guessing codes is limited.
+    if (isRateLimited(`${ip}:${isInvite ? "invite" : pathname.split("/")[2]}`)) {
       return NextResponse.json({ error: "Too many attempts — please try again shortly." }, { status: 429 });
     }
   }
@@ -31,5 +33,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*", "/api/rsvp/:path*", "/api/accommodation/:path*"],
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/api/rsvp/:path*", "/api/accommodation/:path*", "/invite/:path*"],
 };
