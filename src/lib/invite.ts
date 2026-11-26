@@ -22,7 +22,8 @@ export function joinNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
 }
 
-export const GIF_PATH = "/images/invite/envelope-open.gif";
+// Bump ?v= whenever the GIF is re-rendered: email apps cache images by address.
+export const GIF_PATH = "/images/invite/envelope-open.gif?v=2";
 
 // 24 May 2027 is in British Summer Time (UTC+1); calendars want UTC.
 const CALENDAR_START = { DAY: "20270524T110000Z", EVENING: "20270524T180000Z" };
