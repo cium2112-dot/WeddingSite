@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { mealLabel } from "@/lib/meals";
 
 export type BreakdownGuest = {
   id: string;
@@ -81,8 +82,8 @@ export function GuestBreakdown({ guests }: { guests: BreakdownGuest[] }) {
                             : g.attending
                               ? "attending"
                               : "declined"
-                          : g.attending && g.mealChoice
-                            ? g.mealChoice.toLowerCase()
+                          : g.attending
+                            ? mealLabel(g.mealChoice)
                             : ""}
                       </span>
                     </li>

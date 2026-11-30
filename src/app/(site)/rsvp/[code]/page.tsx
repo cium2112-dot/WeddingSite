@@ -4,17 +4,11 @@ import { RsvpForm } from "@/components/rsvp/RsvpForm";
 import { RememberGuest } from "@/components/guest/RememberGuest";
 import { NotYouButton } from "@/components/guest/NotYouButton";
 import { joinNames } from "@/lib/names";
+import { mealLabel } from "@/lib/meals";
 import { ButtonLink } from "@/components/ui/Button";
 import { weddingConfig } from "@/lib/wedding-config";
 
 export const metadata = { title: "RSVP | Beth & Callum" };
-
-const MEAL_LABELS: Record<string, string> = {
-  MEAT: "Meat",
-  VEGETARIAN: "Vegetarian",
-  VEGAN: "Vegan",
-  CHILD: "Child's meal",
-};
 
 export default async function HouseholdRsvpPage({
   params,
@@ -69,7 +63,7 @@ export default async function HouseholdRsvpPage({
                     {guest.attending === null
                       ? "No response recorded"
                       : guest.attending
-                        ? `Attending${guest.mealChoice ? ` · ${MEAL_LABELS[guest.mealChoice]}` : ""}`
+                        ? `Attending${guest.mealChoice ? ` · ${mealLabel(guest.mealChoice)}` : ""}`
                         : "Not attending"}
                   </p>
                 </div>

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getHeadcount } from "@/lib/headcount";
+import { mealLabel } from "@/lib/meals";
 
 export async function getAllHouseholds() {
   return prisma.household.findMany({
@@ -20,8 +21,9 @@ export async function getDashboardStats() {
 
   const mealTotals: Record<string, { adults: number; children: number }> = {};
   for (const g of attending) {
-    if (g.mealChoice) {
-      const meal = (mealTotals[g.mealChoice] ??= { adults: 0, children: 0 });
+    const label = mealLabel(g.mealChoice);
+    if (label) {
+      const meal = (mealTotals[label] ??= { adults: 0, children: 0 });
       meal[g.isChild ? "children" : "adults"] += 1;
     }
   }

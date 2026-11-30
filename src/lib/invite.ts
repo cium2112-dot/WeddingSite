@@ -90,6 +90,7 @@ export function buildInviteDetails(household: HouseholdForInvite, siteUrl: strin
       "This invitation is for the guests named above.",
       `${venue.name} is a nut-free venue, so please don't bring any food containing nuts.`,
       travel.parkingNote,
+      travel.overnightNote,
       "Please pre-book your taxi home — they get very busy around midnight.",
     ],
     links: {

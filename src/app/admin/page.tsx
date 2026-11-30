@@ -3,6 +3,7 @@ import { getDashboardStats } from "@/lib/admin-stats";
 import { ResetRsvpsButton } from "@/components/admin/ResetRsvpsButton";
 import { HeadcountTable } from "@/components/admin/HeadcountTable";
 import { GuestBreakdown } from "@/components/admin/GuestBreakdown";
+import { SongsAndMessages } from "@/components/admin/SongsAndMessages";
 import { describeAges, type AgeSplit, type Tally } from "@/lib/headcount";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +40,7 @@ export default async function AdminDashboardPage() {
     { href: "/api/admin/export/allergies", label: "Allergies & dietary" },
     { href: "/api/admin/export/accommodation", label: "Accommodation guests" },
     { href: "/api/admin/export/non-responders", label: "Non-responders" },
+    { href: "/api/admin/export/songs-messages", label: "Songs & messages" },
   ];
 
   return (
@@ -102,6 +104,13 @@ export default async function AdminDashboardPage() {
               mealChoice: g.mealChoice,
             }))}
           />
+        </div>
+      </div>
+
+      <div>
+        <h2 className="font-display text-xl text-sage-800">Songs &amp; messages</h2>
+        <div className="mt-3">
+          <SongsAndMessages households={stats.households} />
         </div>
       </div>
 

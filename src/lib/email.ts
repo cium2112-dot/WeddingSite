@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { weddingConfig } from "@/lib/wedding-config";
+import { mealLabel } from "@/lib/meals";
 import type { Household, Guest } from "@prisma/client";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
@@ -10,7 +11,7 @@ function siteUrl() {
 
 function guestLine(guest: Guest) {
   const status = guest.attending === null ? "No response" : guest.attending ? "Attending" : "Not attending";
-  const meal = guest.mealChoice ? ` · ${guest.mealChoice.toLowerCase()}` : "";
+  const meal = guest.mealChoice ? ` · ${mealLabel(guest.mealChoice)}` : "";
   return `${guest.firstName} ${guest.lastName} — ${status}${meal}`;
 }
 

@@ -193,7 +193,7 @@ function CarPanel() {
           </div>
         </div>
         <ul className="mt-3 space-y-2 pl-10">
-          {travel.parkingDetails.map((d) => (
+          {[...travel.parkingDetails, travel.overnightNote].map((d) => (
             <li key={d} className="flex items-start gap-2.5 text-[0.9rem] leading-relaxed text-sage-700">
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" aria-hidden="true" />
               {d}

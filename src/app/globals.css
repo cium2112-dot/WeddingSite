@@ -104,6 +104,14 @@
     }
   }
 
+  /* Stars in the timeline's evening sky. */
+  --animate-twinkle: twinkle 4.5s ease-in-out infinite;
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.18; }
+    50% { opacity: 0.85; }
+  }
+
   /* Gentle botanical sway — a slow, small oscillation used only on a few
      decorative sprigs so a couple of the flowers feel alive, never busy. */
   --animate-sway: sway 7s ease-in-out infinite;

@@ -1,5 +1,6 @@
 import { CodeEntryForm } from "@/components/rsvp/CodeEntryForm";
 import { FoliageDivider } from "@/components/decorative/FoliageDivider";
+import { weddingConfig } from "@/lib/wedding-config";
 
 export const metadata = { title: "RSVP | Beth & Callum" };
 
@@ -16,6 +17,9 @@ export default function RsvpEntryPage() {
       <p className="mx-auto mt-6 max-w-md text-sage-700">
         Enter the invitation code from your card to let us know you&apos;ll be
         there — and tell us a little about how you&apos;d like the day to go.
+      </p>
+      <p className="mt-4 font-display text-lg text-sage-800 italic">
+        Please reply by {weddingConfig.rsvpDeadline.display}.
       </p>
       <CodeEntryForm />
     </div>

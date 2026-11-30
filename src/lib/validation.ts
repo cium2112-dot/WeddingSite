@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const INVITE_TYPES = ["DAY", "EVENING"] as const;
-export const MEAL_CHOICES = ["MEAT", "VEGETARIAN", "VEGAN", "CHILD"] as const;
+export const MEAL_CHOICES = ["MEAT", "VEGETARIAN", "CHILD"] as const;
 
 export type InviteType = (typeof INVITE_TYPES)[number];
 export type MealChoiceValue = (typeof MEAL_CHOICES)[number];
@@ -9,7 +9,10 @@ export type MealChoiceValue = (typeof MEAL_CHOICES)[number];
 export const guestResponseSchema = z.object({
   id: z.string(),
   attending: z.boolean(),
-  mealChoice: z.enum(MEAL_CHOICES).nullable().optional(),
+  // The old separate "VEGAN" choice is now part of vegetarian / vegan.
+  mealChoice: z
+    .preprocess((v) => (v === "VEGAN" ? "VEGETARIAN" : v), z.enum(MEAL_CHOICES).nullable())
+    .optional(),
   allergies: z.string().max(1000).optional().default(""),
   accessibilityNeeds: z.string().max(1000).optional().default(""),
 });

@@ -11,8 +11,8 @@ export const weddingConfig = {
     short: "24.05.2027",
   },
   rsvpDeadline: {
-    iso: "2027-01-31T23:59:59Z",
-    display: "31st January 2027",
+    iso: "2027-01-22T23:59:59Z",
+    display: "22nd January 2027",
   },
   venue: {
     name: "Tyn Dŵr Hall",
@@ -27,48 +27,85 @@ export const weddingConfig = {
     email: "weddings@tyndwrhall.co.uk",
     website: "https://www.tyndwrhall.co.uk",
   },
+  // icon picks the drawing on the Timeline page (see DayTimeline). The page's
+  // evening section starts at the "evening" entry.
   timeline: [
-    { time: "12:00", title: "Guest Arrival", description: "Doors open, Dickens Bar opens, check-in begins." },
-    { time: "13:00", title: "Ceremony", description: "Inside, with two readings." },
-    { time: "13:30", title: "Drinks Reception", description: "Celebrate the newlyweds with a drink in hand." },
-    { time: "15:00", title: "Wedding Breakfast", description: "" },
-    { time: "17:15", title: "Speeches", description: "Father of the Bride, the Groom, and the Best Man." },
-    { time: "18:00", title: "Cake Cutting", description: "" },
-    { time: "19:00", title: "Evening Guests Arrive", description: "" },
-    { time: "20:00", title: "First Dance", description: "" },
-    { time: "21:00", title: "Evening Food", description: "" },
-    { time: "00:00", title: "Carriages", description: "The end of a beautiful day." },
+    { time: "12:00", title: "Guest Arrival", description: "Doors open, Dickens Bar opens, check-in begins.", icon: "arrive" },
+    { time: "13:00", title: "Ceremony", description: "Inside, with two readings.", icon: "rings" },
+    { time: "13:30", title: "Drinks Reception", description: "Celebrate the newlyweds with a drink in hand.", icon: "drinks" },
+    { time: "15:00", title: "Wedding Breakfast", description: "Take your seats at a table named after one of our favourite board games.", icon: "dinner" },
+    { time: "17:15", title: "Speeches", description: "Father of the Bride, the Groom, and the Best Man.", icon: "speeches" },
+    { time: "18:00", title: "Cake Cutting", description: "Something sweet before the evening begins.", icon: "cake" },
+    { time: "19:00", title: "Evening Guests Arrive", description: "Come and join the celebration.", icon: "evening" },
+    { time: "20:00", title: "First Dance", description: "Then the dance floor is yours.", icon: "dance" },
+    { time: "21:00", title: "Evening Food", description: "A little something to keep you going.", icon: "food" },
+    { time: "00:00", title: "Carriages", description: "The end of a beautiful day.", icon: "carriages" },
   ],
   mealOptions: [
     { value: "meat", label: "Meat" },
-    { value: "vegetarian", label: "Vegetarian" },
-    { value: "vegan", label: "Vegan" },
+    { value: "vegetarian", label: "Vegetarian / vegan" },
     { value: "child", label: "Child's meal" },
   ] as const,
   menu: {
     meat: {
       label: "Meat menu",
-      starter: "Ham Hock Terrine — pineapple and chilli chutney, toasted beer bread.",
-      main: "Slow Braised Beef Feather Blade — rosemary roasted potatoes, charred carrot, honey roasted vegetables, smoked bacon, mushroom and red wine sauce, puff pastry croute.",
-      dessert: "Tyn Dŵr Sticky Toffee Pudding — butterscotch sauce, vanilla ice cream (v).",
+      courses: [
+        { course: "Starter", name: "Torched Pork Belly", description: "Gremolata, smoked baked beans." },
+        {
+          course: "Main",
+          name: "Daube, Slow-braised Welsh Beef",
+          description: "Rosemary and garlic potatoes, charred tender stem broccoli, cherry vine tomatoes, peppercorn sauce.",
+        },
+        {
+          course: "Dessert",
+          name: "Tyn Dŵr Sticky Toffee Pudding",
+          description: "Butterscotch sauce, vanilla ice cream (v).",
+        },
+      ],
     },
     vegetarian: {
       label: "Vegetarian / vegan menu",
-      starter: "Whipped Brie — Welsh brie, heritage tomato salad, red pepper romesco, parmesan and pumpkin seed cracker (v).",
-      main: "Butternut, Goat's Cheese and Spinach Wellington — rosemary and garlic roasted potatoes, crushed root vegetables, glazed roasted carrot, buttered seasonal greens, red wine gravy (v) (also available as a vegan dish).",
-      dessert: "Tyn Dŵr Sticky Toffee Pudding — butterscotch sauce, vanilla ice cream (v).",
+      courses: [
+        {
+          course: "Starter",
+          name: "Cauliflower",
+          description: "Tempura florets, chilli jam, mint yogurt, spring onion, red chillies (vg).",
+        },
+        {
+          course: "Main",
+          name: "Butternut, Goat's Cheese and Spinach Pie",
+          description:
+            "Rosemary and garlic roasted potatoes, glazed roasted carrot, buttered seasonal greens, red wine gravy (v) (vg) (also available as a vegan dish).",
+        },
+        {
+          course: "Dessert",
+          name: "Tyn Dŵr Sticky Toffee Pudding",
+          description: "Butterscotch and pear sauce, vanilla ice cream (vg).",
+        },
+      ],
     },
-    note: "The menu isn't final, so please just let us know meat, vegetarian or vegan overall — courses aren't mixed and matched (e.g. you can't have a veggie starter with the meat main).",
+    child: {
+      label: "Children's menu",
+      courses: [
+        { course: "Starter", name: "Welsh honey-roasted chipolata sausages", description: "" },
+        { course: "Main", name: "Breaded chicken goujons", description: "With chips and ketchup." },
+        { course: "Dessert", name: "Strawberry jelly and ice cream", description: "" },
+      ],
+    },
+    notFinal:
+      "Due to unforeseen circumstances, the menu is yet to be finalised. This will likely be the final menu, but there may be slight changes before the day.",
+    note: "Please choose one menu per guest, as courses aren't mixed and matched.",
+    veganHint: "Need your meal fully vegan? Tell us in the allergies & dietary box below.",
   },
   allergyNotice:
     "Tyn Dŵr Hall is a nut-free venue so please do not bring any food containing nuts into the venue. Please still let us know about any allergies or dietary requirements in your RSVP — severe allergy information may be shared with the venue and caterers for food safety.",
   travel: {
+    overnightNote: "If you leave a car overnight, please collect it by 10am the next morning.",
     parkingNote: "There's plenty of free parking right at the venue — no need to pre-book.",
     parkingDetails: [
       "Space for 120 cars in the main car park.",
       "Reserved spaces in the courtyard, right by the entrance, for the couple and main party.",
       "Priority / disabled parking, plus EV charging for two cars.",
-      "If you leave a car overnight, please collect it by 10am the next morning.",
     ],
     // Approximate driving times to the venue from places guests are likely to
     // travel from or via. mode drives the little icon on the Travel page.

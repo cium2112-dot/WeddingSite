@@ -71,7 +71,7 @@ async function main() {
       lastEditedAt: new Date(),
       guests: {
         create: [
-          { firstName: "Priya", lastName: "Anand", inviteType: "DAY", attending: true, mealChoice: "VEGAN" },
+          { firstName: "Priya", lastName: "Anand", inviteType: "DAY", attending: true, mealChoice: "VEGETARIAN" },
           { firstName: "Sam", lastName: "Anand", inviteType: "DAY", attending: false },
         ],
       },

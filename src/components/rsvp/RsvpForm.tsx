@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { weddingConfig } from "@/lib/wedding-config";
 import { rememberGuest } from "@/lib/remembered-guest";
 import { joinNames } from "@/lib/names";
+import { MEAL_LABELS, normalizeMeal, type Meal } from "@/lib/meals";
 import type { Guest, Household } from "@prisma/client";
 
 type GuestState = {
@@ -16,30 +17,28 @@ type GuestState = {
   accessibilityNeeds: string;
 };
 
-const MEAL_LABELS: Record<string, string> = {
-  MEAT: "Meat",
-  VEGETARIAN: "Vegetarian",
-  VEGAN: "Vegan",
-  CHILD: "Child's meal",
+const MENUS = {
+  MEAT: weddingConfig.menu.meat,
+  VEGETARIAN: weddingConfig.menu.vegetarian,
+  CHILD: weddingConfig.menu.child,
 };
 
-function MenuDetails({ choice }: { choice: "MEAT" | "VEGETARIAN" | "VEGAN" }) {
-  const menu = choice === "MEAT" ? weddingConfig.menu.meat : weddingConfig.menu.vegetarian;
+function MenuDetails({ choice }: { choice: Meal }) {
+  const menu = MENUS[choice];
   return (
-    <div className="mt-3 space-y-2 rounded-xl bg-sage-100 p-4 text-sm text-sage-700">
-      <p className="font-display text-base text-sage-800">{menu.label}</p>
-      <p>
-        <span className="font-medium text-sage-800">Starter — </span>
-        {menu.starter}
-      </p>
-      <p>
-        <span className="font-medium text-sage-800">Main — </span>
-        {menu.main}
-      </p>
-      <p>
-        <span className="font-medium text-sage-800">Dessert — </span>
-        {menu.dessert}
-      </p>
+    <div className="mt-3 rounded-xl bg-sage-100 p-5 text-center text-sm text-sage-700">
+      <p className="font-display text-lg text-sage-800">{menu.label}</p>
+      <dl className="mt-3 divide-y divide-sage-200">
+        {menu.courses.map((c) => (
+          <div key={c.course} className="py-3 last:pb-0">
+            <dt className="text-[0.65rem] font-semibold tracking-[0.28em] text-sage-500 uppercase">{c.course}</dt>
+            <dd className="mt-1">
+              <span className="block font-display text-base text-sage-800">{c.name}</span>
+              {c.description && <span className="mt-0.5 block leading-relaxed">{c.description}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -54,7 +53,7 @@ export function RsvpForm({
     household.guests.map((g) => ({
       id: g.id,
       attending: g.attending,
-      mealChoice: g.mealChoice,
+      mealChoice: normalizeMeal(g.mealChoice),
       allergies: g.allergies ?? "",
       accessibilityNeeds: g.accessibilityNeeds ?? "",
     }))
@@ -134,9 +133,8 @@ export function RsvpForm({
         {guests.map((guest) => {
           const original = household.guests.find((g) => g.id === guest.id)!;
           const isEvening = original.inviteType === "EVENING";
-          const mealOptions = original.isChild
-            ? ["CHILD"]
-            : (["MEAT", "VEGETARIAN", "VEGAN"] as const);
+          const mealOptions: Meal[] = original.isChild ? ["CHILD"] : ["MEAT", "VEGETARIAN"];
+          const chosen = normalizeMeal(guest.mealChoice);
 
           return (
             <div key={guest.id} className="rounded-2xl border border-sage-200 bg-cream-50 p-6">
@@ -179,8 +177,11 @@ export function RsvpForm({
                   {!isEvening && (
                     <div>
                       <label className="block text-sm font-medium text-sage-700">Meal choice</label>
+                      <p className="mt-2 rounded-lg border border-gold/30 bg-gold-soft/40 px-3 py-2 text-xs leading-relaxed text-sage-700">
+                        {weddingConfig.menu.notFinal}
+                      </p>
                       {!original.isChild && (
-                        <p className="mt-1 text-xs text-sage-500">{weddingConfig.menu.note}</p>
+                        <p className="mt-2 text-xs text-sage-500">{weddingConfig.menu.note}</p>
                       )}
                       <div className="mt-2 flex flex-wrap gap-2">
                         {mealOptions.map((option) => (
@@ -198,8 +199,9 @@ export function RsvpForm({
                           </button>
                         ))}
                       </div>
-                      {(guest.mealChoice === "MEAT" || guest.mealChoice === "VEGETARIAN" || guest.mealChoice === "VEGAN") && (
-                        <MenuDetails choice={guest.mealChoice} />
+                      {chosen && <MenuDetails choice={chosen} />}
+                      {chosen === "VEGETARIAN" && (
+                        <p className="mt-2 text-xs text-sage-600">{weddingConfig.menu.veganHint}</p>
                       )}
                     </div>
                   )}

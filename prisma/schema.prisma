@@ -32,7 +32,7 @@ model Household {
 }
 
 // inviteType: "DAY" | "EVENING"
-// mealChoice: "MEAT" | "VEGETARIAN" | "VEGAN" | "CHILD" | null
+// mealChoice: "MEAT" | "VEGETARIAN" (includes vegan) | "CHILD" | null
 model Guest {
   id                 String    @id @default(cuid())
   householdId        String
