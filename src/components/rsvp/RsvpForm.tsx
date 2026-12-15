@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { weddingConfig } from "@/lib/wedding-config";
 import { rememberGuest } from "@/lib/remembered-guest";
 import { joinNames } from "@/lib/names";
+import { RoomNote } from "@/components/accommodation/RoomNote";
 import { MEAL_LABELS, normalizeMeal, type Meal } from "@/lib/meals";
 import type { Guest, Household } from "@prisma/client";
 
@@ -240,6 +241,14 @@ export function RsvpForm({
           );
         })}
       </div>
+
+      {guests.some((g) => g.attending) && (
+        <RoomNote
+          allocated={household.accommodationEligible}
+          room={household.accommodationLink}
+          accommodationHref={`/accommodation?code=${household.code}`}
+        />
+      )}
 
       <div className="rounded-2xl border border-sage-200 bg-cream-50 p-6 space-y-4">
         <div>

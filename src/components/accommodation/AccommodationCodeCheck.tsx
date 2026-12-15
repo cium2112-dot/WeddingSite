@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { normalizeCode } from "@/lib/codes";
 import { WhereToStay } from "@/components/accommodation/WhereToStay";
+import { RoomNote } from "@/components/accommodation/RoomNote";
 import { forgetGuest, readRememberedGuest, rememberGuest } from "@/lib/remembered-guest";
 
 type Found = { code: string; names: string };
@@ -109,7 +110,12 @@ export function AccommodationCodeCheck({
         </div>
 
         {state.kind === "ineligible" ? (
-          <WhereToStay />
+          <>
+            <div className="mx-auto max-w-xl">
+              <RoomNote allocated={false} />
+            </div>
+            <WhereToStay />
+          </>
         ) : (
           <div className="mx-auto max-w-xl rounded-2xl border border-sage-200 bg-cream-50 p-8 text-center">
             <p className="text-xs font-semibold tracking-[0.2em] text-sage-500 uppercase">Staying in the house</p>
@@ -117,10 +123,11 @@ export function AccommodationCodeCheck({
               {state.room ? `You've been allocated the ${state.room} room` : "You've been allocated a room"}
             </p>
             <p className="mt-1 text-sage-600">in Tyn Dŵr Hall.</p>
-            <p className="mx-auto mt-4 max-w-sm text-sm text-sage-700">
-              Please follow the link below to book your room and make payment.
-              If you don&apos;t want or need the room, let Callum &amp; Beth
-              know as soon as possible so it can be re-allocated.
+            <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-sage-700">
+              You&apos;re one of a select few guests we&apos;ve reserved a room for, and we&apos;d really love you to
+              stay with us. Please follow the link below to book your room and make payment. If you&apos;re not
+              able to stay at the venue, please let Callum or Beth know as soon as you can, so we can offer
+              your room to someone else.
             </p>
 
             <a
