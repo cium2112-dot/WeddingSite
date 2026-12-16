@@ -11,8 +11,8 @@ export const weddingConfig = {
     short: "24.05.2027",
   },
   rsvpDeadline: {
-    iso: "2027-01-22T23:59:59Z",
-    display: "22nd January 2027",
+    iso: "2027-02-01T23:59:59Z",
+    display: "1st February 2027",
   },
   venue: {
     name: "Tyn Dŵr Hall",
