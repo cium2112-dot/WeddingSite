@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { WINE_CHOICES } from "@/lib/wine";
 
 export const INVITE_TYPES = ["DAY", "EVENING"] as const;
 export const MEAL_CHOICES = ["MEAT", "VEGETARIAN", "CHILD"] as const;
@@ -13,6 +14,7 @@ export const guestResponseSchema = z.object({
   mealChoice: z
     .preprocess((v) => (v === "VEGAN" ? "VEGETARIAN" : v), z.enum(MEAL_CHOICES).nullable())
     .optional(),
+  winePreference: z.enum(WINE_CHOICES).nullable().optional(),
   allergies: z.string().max(1000).optional().default(""),
   accessibilityNeeds: z.string().max(1000).optional().default(""),
 });

@@ -8,12 +8,14 @@ import { rememberGuest } from "@/lib/remembered-guest";
 import { joinNames } from "@/lib/names";
 import { RoomNote } from "@/components/accommodation/RoomNote";
 import { MEAL_LABELS, normalizeMeal, type Meal } from "@/lib/meals";
+import { asksForWine, WINE_CHOICES, WINE_LABELS } from "@/lib/wine";
 import type { Guest, Household } from "@prisma/client";
 
 type GuestState = {
   id: string;
   attending: boolean | null;
   mealChoice: string | null;
+  winePreference: string | null;
   allergies: string;
   accessibilityNeeds: string;
 };
@@ -55,6 +57,7 @@ export function RsvpForm({
       id: g.id,
       attending: g.attending,
       mealChoice: normalizeMeal(g.mealChoice),
+      winePreference: g.winePreference,
       allergies: g.allergies ?? "",
       accessibilityNeeds: g.accessibilityNeeds ?? "",
     }))
@@ -90,6 +93,7 @@ export function RsvpForm({
           id: g.id,
           attending: !!g.attending,
           mealChoice: g.attending ? g.mealChoice : null,
+          winePreference: g.attending ? g.winePreference : null,
           allergies: g.allergies,
           accessibilityNeeds: g.accessibilityNeeds,
         })),
@@ -204,6 +208,37 @@ export function RsvpForm({
                       {chosen === "VEGETARIAN" && (
                         <p className="mt-2 text-xs text-sage-600">{weddingConfig.menu.veganHint}</p>
                       )}
+                    </div>
+                  )}
+
+                  {asksForWine(original) && (
+                    <div role="group" aria-labelledby={`wine-${guest.id}`}>
+                      <p id={`wine-${guest.id}`} className="block text-sm font-medium text-sage-700">
+                        Wine preference
+                      </p>
+                      <p className="mt-1 text-xs text-sage-500">
+                        Red or white with your meal? Leave blank if you won&apos;t be drinking wine.
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {WINE_CHOICES.map((wine) => (
+                          <button
+                            key={wine}
+                            type="button"
+                            aria-pressed={guest.winePreference === wine}
+                            // Tapping the chosen wine again clears it.
+                            onClick={() =>
+                              updateGuest(guest.id, { winePreference: guest.winePreference === wine ? null : wine })
+                            }
+                            className={`cursor-pointer rounded-full border px-5 py-2 text-sm transition-colors ${
+                              guest.winePreference === wine
+                                ? "border-sage-700 bg-sage-700 text-cream-50"
+                                : "border-sage-300 text-sage-700 hover:bg-sage-100"
+                            }`}
+                          >
+                            {WINE_LABELS[wine]}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
 

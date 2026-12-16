@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 // Wipes every RSVP response back to a clean slate for testing — clears
-// attending/meal/allergies/accessibility per guest and song
+// attending/meal/wine/allergies/accessibility per guest and song
 // request/message/responded timestamps per household. Households, guests,
 // codes, email addresses, invite status and accommodation allocation are
 // untouched.
@@ -12,6 +12,7 @@ export async function POST() {
       data: {
         attending: null,
         mealChoice: null,
+        winePreference: null,
         allergies: null,
         accessibilityNeeds: null,
       },

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { mealLabel } from "@/lib/meals";
+import { wineLabel } from "@/lib/wine";
 
 export type BreakdownGuest = {
   id: string;
@@ -11,6 +12,7 @@ export type BreakdownGuest = {
   isChild: boolean;
   attending: boolean | null;
   mealChoice: string | null;
+  winePreference: string | null;
 };
 
 const FILTERS = [
@@ -83,7 +85,9 @@ export function GuestBreakdown({ guests }: { guests: BreakdownGuest[] }) {
                               ? "attending"
                               : "declined"
                           : g.attending
-                            ? mealLabel(g.mealChoice)
+                            ? [mealLabel(g.mealChoice), wineLabel(g.winePreference) && `${wineLabel(g.winePreference)} wine`]
+                                .filter(Boolean)
+                                .join(" · ")
                             : ""}
                       </span>
                     </li>

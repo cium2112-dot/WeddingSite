@@ -1,6 +1,7 @@
 import { getAllHouseholds } from "@/lib/admin-stats";
 import { toCsv, csvResponse } from "@/lib/csv";
 import { mealLabel } from "@/lib/meals";
+import { wineLabel } from "@/lib/wine";
 
 export async function GET() {
   const households = await getAllHouseholds();
@@ -15,6 +16,7 @@ export async function GET() {
       g.isChild ? "Yes" : "No",
       g.attending === null ? "No response" : g.attending ? "Attending" : "Not attending",
       mealLabel(g.mealChoice),
+      wineLabel(g.winePreference),
       g.allergies ?? "",
       g.accessibilityNeeds ?? "",
       h.contactEmail ?? "",
@@ -36,6 +38,7 @@ export async function GET() {
       "Child",
       "Attending",
       "Meal choice",
+      "Wine",
       "Allergies",
       "Accessibility needs",
       "Contact email",

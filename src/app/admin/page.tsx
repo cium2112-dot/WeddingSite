@@ -4,6 +4,8 @@ import { ResetRsvpsButton } from "@/components/admin/ResetRsvpsButton";
 import { HeadcountTable } from "@/components/admin/HeadcountTable";
 import { GuestBreakdown } from "@/components/admin/GuestBreakdown";
 import { SongsAndMessages } from "@/components/admin/SongsAndMessages";
+import { WineSplit } from "@/components/admin/WineSplit";
+import { wineSplit } from "@/lib/wine";
 import { describeAges, type AgeSplit, type Tally } from "@/lib/headcount";
 
 export const dynamic = "force-dynamic";
@@ -102,6 +104,7 @@ export default async function AdminDashboardPage() {
               isChild: g.isChild,
               attending: g.attending,
               mealChoice: g.mealChoice,
+              winePreference: g.winePreference,
             }))}
           />
         </div>
@@ -126,6 +129,13 @@ export default async function AdminDashboardPage() {
               <span className="text-sage-500"> ({describeAges(count.adults, count.children)})</span>
             </div>
           ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 className="font-display text-xl text-sage-800">Wine split</h2>
+        <div className="mt-3">
+          <WineSplit split={wineSplit(stats.guests)} />
         </div>
       </div>
 

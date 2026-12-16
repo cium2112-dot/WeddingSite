@@ -5,6 +5,7 @@ import { RememberGuest } from "@/components/guest/RememberGuest";
 import { NotYouButton } from "@/components/guest/NotYouButton";
 import { joinNames } from "@/lib/names";
 import { mealLabel } from "@/lib/meals";
+import { wineLabel } from "@/lib/wine";
 import { ButtonLink } from "@/components/ui/Button";
 import { weddingConfig } from "@/lib/wedding-config";
 
@@ -63,7 +64,7 @@ export default async function HouseholdRsvpPage({
                     {guest.attending === null
                       ? "No response recorded"
                       : guest.attending
-                        ? `Attending${guest.mealChoice ? ` · ${mealLabel(guest.mealChoice)}` : ""}`
+                        ? `Attending${guest.mealChoice ? ` · ${mealLabel(guest.mealChoice)}` : ""}${guest.winePreference ? ` · ${wineLabel(guest.winePreference)} wine` : ""}`
                         : "Not attending"}
                   </p>
                 </div>

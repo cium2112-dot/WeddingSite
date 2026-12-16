@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getHouseholdByCode, isPastRsvpDeadline } from "@/lib/households";
 import { rsvpSubmissionSchema } from "@/lib/validation";
 import { prisma } from "@/lib/prisma";
+import { asksForWine } from "@/lib/wine";
 import { sendRsvpConfirmation, sendAdminRsvpNotification } from "@/lib/email";
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ code: string }> }) {
@@ -32,6 +33,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
   const { guests, songRequest, messageToCouple, contactEmail } = parsed.data;
 
   const validIds = new Set(household.guests.map((g) => g.id));
+  const wineIds = new Set(household.guests.filter(asksForWine).map((g) => g.id));
   for (const g of guests) {
     if (!validIds.has(g.id)) {
       return NextResponse.json({ error: "Unexpected guest in submission." }, { status: 400 });
@@ -45,6 +47,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
         data: {
           attending: g.attending,
           mealChoice: g.attending ? g.mealChoice ?? null : null,
+          winePreference: g.attending && wineIds.has(g.id) ? g.winePreference ?? null : null,
           allergies: g.allergies ?? "",
           accessibilityNeeds: g.accessibilityNeeds ?? "",
         },

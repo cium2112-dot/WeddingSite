@@ -43,6 +43,7 @@ model Guest {
   isChild            Boolean   @default(false)
   attending          Boolean?
   mealChoice         String?
+  winePreference     String?
   allergies          String?
   accessibilityNeeds String?
   createdAt          DateTime  @default(now())
