@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { roomSentence } from "@/lib/names";
 
 // A gentle nudge about rooms at the venue. Guests with a room set aside are
 // invited to book it; everyone else is asked to enquire before looking
@@ -24,8 +25,8 @@ export function RoomNote({
         <>
           <p className="mt-2 font-display text-xl text-sage-800">A room has been set aside for you</p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-sage-700">
-            You&apos;re one of a select few guests we&apos;ve reserved {room ? `the ${room} room` : "a room"}{" "}
-            for in the main house at Tyn Dŵr Hall, and we&apos;d really love you to stay with us. We&apos;d like the venue
+            You&apos;re one of a select few guests we&apos;ve reserved a room for at Tyn Dŵr Hall
+            {roomSentence(room)}, and we&apos;d really love you to stay with us. We&apos;d like the venue
             to be full of the people we love most. If you&apos;re not able to stay at the venue, please let Callum
             or Beth know as soon as you can, so we can offer your room to someone else.
           </p>

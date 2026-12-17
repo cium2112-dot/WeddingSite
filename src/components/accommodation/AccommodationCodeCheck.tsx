@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { normalizeCode } from "@/lib/codes";
 import { WhereToStay } from "@/components/accommodation/WhereToStay";
 import { RoomNote } from "@/components/accommodation/RoomNote";
+import { isCottage } from "@/lib/names";
 import { forgetGuest, readRememberedGuest, rememberGuest } from "@/lib/remembered-guest";
 
 type Found = { code: string; names: string };
@@ -120,7 +121,11 @@ export function AccommodationCodeCheck({
           <div className="mx-auto max-w-xl rounded-2xl border border-sage-200 bg-cream-50 p-8 text-center">
             <p className="text-xs font-semibold tracking-[0.2em] text-sage-500 uppercase">Staying in the house</p>
             <p className="mt-3 font-display text-2xl text-sage-800">
-              {state.room ? `You've been allocated the ${state.room} room` : "You've been allocated a room"}
+              {!state.room
+                ? "You've been allocated a room"
+                : isCottage(state.room)
+                  ? `You've been allocated a room in ${state.room}`
+                  : `You've been allocated the ${state.room} room`}
             </p>
             <p className="mt-1 text-sage-600">in Tyn Dŵr Hall.</p>
             <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-sage-700">

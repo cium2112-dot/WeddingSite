@@ -2,7 +2,7 @@
 // email, the online invitation page and the calendar file. Server-side only:
 // it imports weddingConfig, which also holds private booking details.
 import { weddingConfig } from "@/lib/wedding-config";
-import { joinNames } from "@/lib/names";
+import { joinNames, roomSentence } from "@/lib/names";
 import type { Guest, Household } from "@prisma/client";
 
 export type HouseholdForInvite = Household & { guests: Guest[] };
@@ -85,9 +85,9 @@ export function buildInviteDetails(household: HouseholdForInvite, siteUrl: strin
       ? `A room is set aside for you, so please RSVP and book your room by ${rsvpDeadline.display}.`
       : null,
     roomNote: household.accommodationEligible
-      ? `You're one of a select few guests we've reserved ${
-          household.accommodationLink ? `the ${household.accommodationLink} room` : "a room"
-        } for in the main house at ${venue.name}, and we'd really love you to stay with us. Please book your room by ${
+      ? `You're one of a select few guests we've reserved a room for at ${venue.name}${roomSentence(
+          household.accommodationLink
+        )}, and we'd really love you to stay with us. Please book your room by ${
           rsvpDeadline.display
         }; the booking link and PIN are on your accommodation page. If you're not able to stay, please let us know as soon as you can, so we can offer your room to someone else.`
       : null,
