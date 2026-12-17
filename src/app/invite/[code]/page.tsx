@@ -41,6 +41,11 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
           <div className="border border-gold/40 px-6 py-12 text-center sm:px-12">
             <p className="font-display text-xl font-light text-sage-800 italic">Dear {d.greetingNames},</p>
             <p className="mt-4 leading-relaxed text-sage-700">{d.inviteLine}</p>
+            {d.roomCallout && (
+              <p className="mt-6 border border-gold/40 bg-cream-100 px-4 py-4 font-medium leading-relaxed text-sage-800">
+                {d.roomCallout}
+              </p>
+            )}
 
             <Divider />
             <p className="font-display text-2xl text-ink-900">{d.dateLine}</p>
@@ -80,8 +85,9 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
             ))}
 
             <Divider />
-            <Eyebrow>Kindly reply</Eyebrow>
+            <Eyebrow>{d.roomNote ? "Two things to do" : "Kindly reply"}</Eyebrow>
             <p className="mt-3 font-display text-2xl font-light text-sage-800">by {d.rsvpDeadline}</p>
+            {d.roomNote && <p className="mt-4 text-sage-800">1. Reply to your invitation</p>}
             <div className="mt-6">
               <ButtonLink href={d.links.rsvp}>RSVP online</ButtonLink>
             </div>
@@ -89,14 +95,13 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
             <p className="mt-1 font-display text-2xl tracking-[0.3em] text-ink-900">{d.code}</p>
 
             {d.roomNote && (
-              <>
-                <Divider />
-                <Eyebrow>Your room</Eyebrow>
+              <div className="mt-10">
+                <p className="text-sage-800">2. Book your room</p>
                 <p className="mt-3 leading-relaxed text-sage-700">{d.roomNote}</p>
-                <Link href={d.links.stay} className={`mt-2 inline-block text-sm ${textLink}`}>
-                  View accommodation
-                </Link>
-              </>
+                <div className="mt-6">
+                  <ButtonLink href={d.links.stay}>Book your room</ButtonLink>
+                </div>
+              </div>
             )}
 
             <Divider />

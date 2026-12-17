@@ -80,11 +80,16 @@ export function buildInviteDetails(household: HouseholdForInvite, siteUrl: strin
     what3words: `///${venue.what3words}`,
     rsvpDeadline: rsvpDeadline.display,
     dressCode: "Formal attire",
-    // Same wording rule as the accommodation page: only main-house households.
+    // Only main-house households: they have two things to do by the deadline.
+    roomCallout: household.accommodationEligible
+      ? `A room is set aside for you, so please RSVP and book your room by ${rsvpDeadline.display}.`
+      : null,
     roomNote: household.accommodationEligible
-      ? `We've set aside ${
+      ? `You're one of a select few guests we've reserved ${
           household.accommodationLink ? `the ${household.accommodationLink} room` : "a room"
-        } for you in the main house at ${venue.name}. Booking details are on the accommodation page, using your RSVP code.`
+        } for in the main house at ${venue.name}, and we'd really love you to stay with us. Please book your room by ${
+          rsvpDeadline.display
+        }; the booking link and PIN are on your accommodation page. If you're not able to stay, please let us know as soon as you can, so we can offer your room to someone else.`
       : null,
     goodToKnow: [
       "This invitation is for the guests named above.",

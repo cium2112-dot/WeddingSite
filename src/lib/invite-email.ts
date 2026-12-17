@@ -83,6 +83,14 @@ ${row(
     para(d.inviteLine),
   "padding:44px 24px 0;"
 )}
+${
+  d.roomCallout
+    ? row(
+        `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" bgcolor="${C.cream}" style="background-color:${C.cream};border:1px solid ${C.goldSoft};padding:16px 18px;">${para(d.roomCallout, `font-weight:bold;color:${C.sageDark};`)}</td></tr></table>`,
+        "padding:24px 24px 0;"
+      )
+    : ""
+}
 ${ornament}
 ${row(
   eyebrow("The wedding of") +
@@ -96,14 +104,24 @@ ${row(
 ${ornament}
 ${groups}
 ${row(
-  eyebrow("Kindly reply") +
+  eyebrow(d.roomNote ? "Two things to do" : "Kindly reply") +
     `<p style="margin:0 0 22px;font-family:${SERIF};font-size:22px;color:${C.sageDark};">by ${esc(d.rsvpDeadline)}</p>` +
+    (d.roomNote ? para("1. Reply to your invitation", `margin-bottom:14px;color:${C.sageDark};`) : "") +
     button(d.links.rsvp, "RSVP online") +
     `<p style="margin:22px 0 6px;font-family:${SANS};font-size:12px;color:${C.sageSoft};">Your private RSVP code</p>` +
     `<p style="margin:0;font-family:${SERIF};font-size:24px;letter-spacing:7px;color:${C.ink};">${esc(d.code)}</p>` +
     para("Tell us who's coming, your meal choices, any allergies or access needs, and a song to get you dancing.", "margin-top:14px;font-size:14px;")
 )}
-${d.roomNote ? ornament + row(eyebrow("Your room") + para(d.roomNote) + `<p style="margin:8px 0 0;font-family:${SANS};font-size:13px;">${link(d.links.stay, "View accommodation")}</p>`) : ""}
+${
+  d.roomNote
+    ? row(
+        para("2. Book your room", `margin-bottom:10px;color:${C.sageDark};`) +
+          para(d.roomNote, "margin-bottom:20px;font-size:15px;") +
+          button(d.links.stay, "Book your room"),
+        "padding:30px 24px 0;"
+      )
+    : ""
+}
 ${ornament}
 ${row(eyebrow("Good to know") + d.goodToKnow.map((t) => para(t, "margin-bottom:8px;font-size:14px;")).join(""))}
 ${row(
@@ -129,8 +147,9 @@ ${row(
     d.inviteLine,
     `The wedding of ${d.coupleNames}\n${d.dateLine}\n${d.venueName}, ${d.venueAddress}\nDress code: ${d.dressCode}`,
     ...d.groups.map((g) => `${g.title}: ${g.names.join(", ")}\n${g.arrival}`),
+    d.roomCallout,
     `Please RSVP by ${d.rsvpDeadline}: ${d.links.rsvp}\nYour private code: ${d.code}`,
-    d.roomNote,
+    d.roomNote && `${d.roomNote}\nBook your room: ${d.links.stay}`,
     d.goodToKnow.join("\n"),
     `Open your invitation: ${d.links.invite}`,
     `With all our love,\n${d.coupleNames}`,
