@@ -50,7 +50,7 @@ export const weddingConfig = {
     meat: {
       label: "Meat menu",
       courses: [
-        { course: "Starter", name: "Torched Pork Belly", description: "Gremolata, smoked baked beans." },
+        { course: "Starter", name: "Chorizo Arancini", description: "Mozzarella, saffron, red pepper coulis." },
         {
           course: "Main",
           name: "Daube, Slow-braised Welsh Beef",
@@ -93,7 +93,7 @@ export const weddingConfig = {
       ],
     },
     notFinal:
-      "Due to unforeseen circumstances, the menu is yet to be finalised. This will likely be the final menu, but there may be slight changes before the day.",
+      "The menu is yet to be finalised. There may be slight changes before the day.",
     note: "Please choose one menu per guest, as courses aren't mixed and matched.",
     veganHint: "Need your meal fully vegan? Tell us in the allergies & dietary box below.",
   },
